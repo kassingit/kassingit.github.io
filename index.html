@@ -213,7 +213,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
         <details class="tp-item">
           <summary>
             <span class="badge encours">En cours</span>
-            <span class="tp-title">Communication chiffrée Infra-Rouge (IR) avec racine de confiance matérielle (TPM)</span>
+            <span class="tp-title">Communication chiffrée Infra-Rouge (IR)</span>
             <span class="tp-sub">STM32 Nucleo · Projet de 5<sup>e</sup> année · En cours</span>
           </summary>
           <div class="tp-body">
@@ -248,6 +248,46 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
       </div>
         </details>
     </div>
+
+
+    <div class="tp-list" style="--subcat-color:var(--c-encours)">
+      <details class="tp-item">
+  <summary>
+    <span class="badge encours">En cours</span>
+    <span class="tp-title">Hackaton IA Embarquée</span>
+    <span class="tp-sub">EDU32F103 (STM32F103) · Projet de 5<sup>e</sup> année · En cours</span>
+  </summary>
+  <div class="tp-body">
+    <p class="meta">Python, C · Projet de 5<sup>e</sup> année — Polytech Nice Sophia · En cours</p>
+    <p><strong>Mission :</strong> concevoir et déployer un modèle d’IA embarqué capable de reconnaître en temps réel cinq gestes (<em>cercle, haut en bas, bonjour, coup de poing, uppercut</em>) à partir de l’accéléromètre de la carte EDU32F103 (microcontrôleur STM32F103, Cortex-M3). Les modèles sont ensuite départagés lors d’un tournoi, sur leur précision et leur vitesse d’inférence.</p>
+    <ul>
+      <li><strong>Création du dataset :</strong> enregistrement des mesures brutes de l’accéléromètre (3 axes, 20 Hz) via le serveur du hackathon, en liaison série avec la carte. Protocole d’enregistrement pensé pour l’équilibre des classes et la variété (vitesses, amplitudes, sessions).</li>
+      <li><strong>Labélisation :</strong> annotation des gestes sur séries temporelles avec Label Studio, puis découpage en fenêtres glissantes pour constituer les jeux d’entraînement, de validation et de test.</li>
+      <li><strong>Modèle d’IA :</strong> conception et entraînement d’un réseau de neurones convolutif 1D avec PyTorch sur Google Colab, évalué par sa précision et sa matrice de confusion.</li>
+      <li><strong>Quantification et déploiement :</strong> compression du modèle (int8 / int16), génération du code C avec Qualia CodeGen, intégration au firmware STM32, compilation avec GCC ARM et flash de la carte par le bootloader UART.</li>
+      <li><strong>Contraintes embarquées :</strong> mémoire et puissance de calcul limitées du Cortex-M3, compromis entre précision, taille du modèle et temps d’inférence, validation sur la carte puis en conditions réelles.</li>
+    </ul>
+    <p><strong>Objectif :</strong> maîtriser la chaîne complète d’une IA embarquée, de la collecte des données jusqu’à l’inférence sur microcontrôleur.</p>
+    <span class="tag">Python</span><span class="tag">C</span><span class="tag">PyTorch</span><span class="tag">Google Colab</span><span class="tag">Label Studio</span><span class="tag">Qualia CodeGen</span><span class="tag">STM32F103 (Cortex-M3)</span><span class="tag">Quantification</span><span class="tag">Séries temporelles</span><span class="tag">Edge AI</span>
+
+    <div class="gallery">
+      <figure>
+        <a href="Images/enregistrement_dataset.png" target="_blank" rel="noopener"><img src="Images/enregistrement_dataset.png" alt="Enregistrement du dataset" loading="lazy"></a>
+        <figcaption>Enregistrement des datasets</figcaption>
+      </figure>
+      <figure>
+        <a href="Images/Labelisation_dataset.png" target="_blank" rel="noopener"><img src="Images/Labelisation_dataset.png" alt="Labélisation des datasets" loading="lazy"></a>
+        <figcaption>Labélisation des datasets avec Label Studio</figcaption>
+      </figure>
+      <figure>
+        <a href="Images/google_colab.png" target="_blank" rel="noopener"><img src="Images/google_colab.png" alt="Environnement de développement et d’entraînement du modèle d’IA" loading="lazy"></a>
+        <figcaption>Environnement de développement et d’entraînement du modèle (Google Colab)</figcaption>
+      </figure>
+    </div>
+  </div>
+</details>
+    </div>
+
   </div>
   <div class="cat-block cat-stage">
     <h3 class="cat">Expérience professionnelle</h3>
