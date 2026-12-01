@@ -250,57 +250,6 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
         </details>
     </div>
 
-
-    <div class="tp-list" style="--subcat-color:var(--c-encours)">
-      <details class="tp-item">
-  <summary>
-    <span class="badge encours">En cours</span>
-    <span class="tp-title">Hackaton IA Embarquée</span>
-    <span class="tp-sub">EDU32F103 (STM32F103) · Projet de 5<sup>e</sup> année · En cours</span>
-  </summary>
-  <div class="tp-body">
-    <p class="meta">Python, C · Projet de 5<sup>e</sup> année — Polytech Nice Sophia · En cours</p>
-    <p><strong>Mission :</strong> concevoir et déployer un modèle d’IA embarqué capable de reconnaître en temps réel cinq gestes (<em>cercle, haut en bas, bonjour, coup de poing, uppercut</em>) à partir de l’accéléromètre de la carte EDU32F103 (microcontrôleur STM32F103, Cortex-M3). Les modèles sont ensuite départagés lors d’un tournoi, sur leur précision et leur vitesse d’inférence.</p>
-    <ul>
-      <li><strong>Création du dataset :</strong> enregistrement des mesures brutes de l’accéléromètre (3 axes, 20 Hz) via le serveur du hackathon, en liaison série avec la carte. Protocole d’enregistrement pensé pour l’équilibre des classes et la variété (vitesses, amplitudes, sessions).</li>
-      <li><strong>Labélisation :</strong> annotation des gestes sur séries temporelles avec Label Studio, puis découpage en fenêtres glissantes pour constituer les jeux d’entraînement, de validation et de test.</li>
-      <li><strong>Modèle d’IA :</strong> conception et entraînement d’un réseau de neurones convolutif 1D avec PyTorch sur Google Colab, évalué par sa précision et sa matrice de confusion.</li>
-      <li><strong>Quantification et déploiement :</strong> compression du modèle (int8 / int16), génération du code C avec Qualia CodeGen, intégration au firmware STM32, compilation avec GCC ARM et flash de la carte par le bootloader UART.</li>
-      <li><strong>Contraintes embarquées :</strong> mémoire et puissance de calcul limitées du Cortex-M3, compromis entre précision, taille du modèle et temps d’inférence, validation sur la carte puis en conditions réelles.</li>
-    </ul>
-    <p><strong>Objectif :</strong> maîtriser la chaîne complète d’une IA embarquée, de la collecte des données jusqu’à l’inférence sur microcontrôleur.</p>
-    <span class="tag">Python</span><span class="tag">C</span><span class="tag">PyTorch</span><span class="tag">Google Colab</span><span class="tag">Label Studio</span><span class="tag">Qualia CodeGen</span><span class="tag">STM32F103 (Cortex-M3)</span><span class="tag">Quantification</span><span class="tag">Séries temporelles</span><span class="tag">Edge AI</span>
-
-    <div class="gallery">
-      <figure>
-        <a href="Images/enregistrement_dataset.png" target="_blank" rel="noopener"><img src="Images/enregistrement_dataset.png" alt="Enregistrement du dataset" loading="lazy"></a>
-        <figcaption>Enregistrement des datasets</figcaption>
-      </figure>
-      <figure>
-        <a href="Images/Labelisation_dataset.png" target="_blank" rel="noopener"><img src="Images/Labelisation_dataset.png" alt="Labélisation des datasets" loading="lazy"></a>
-        <figcaption>Labélisation des datasets avec Label Studio</figcaption>
-      </figure>
-      <figure>
-        <a href="Images/google_colab.png" target="_blank" rel="noopener"><img src="Images/google_colab.png" alt="Environnement de développement et d’entraînement du modèle d’IA" loading="lazy"></a>
-        <figcaption>Environnement de développement et d’entraînement du modèle (Google Colab)</figcaption>
-      </figure>
-      <figure>
-        <a href="Images/matrice_confusion.png" target="_blank" rel="noopener"><img src=Images/matrice_confusion.png alt="Evaluation du modèle avec une matrice de confusion" loading="lazy"></a>
-        <figcaption>Evaluation du modèle avec une matrice de confusion</figcaption>
-      </figure>
-      <figure>
-        <a href="Images/test.png" target="_blank" rel="noopener"><img src=Images/test.png alt="test du modèle" loading="lazy"></a>
-        <figcaption>test du modèle</figcaption>
-      </figure>
-      <figure>
-        <a href="Images/outils_de_travail.jpeg" target="_blank" rel="noopener"><img src=Images/outils_de_travail.jpeg alt="outils_de_travail.jpeg" loading="lazy"></a>
-        <figcaption>équipement de travail</figcaption>
-      </figure>
-    </div>
-  </div>
-</details>
-    </div>
-
   </div>
   <div class="cat-block cat-stage">
     <h3 class="cat">Expérience professionnelle</h3>
@@ -345,6 +294,108 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
   </div>
 
   
+  
+  
+  <div class="cat-block cat-acad">
+    <h3 class="cat">Projets académiques</h3>
+    <div class="tp-list" style="--subcat-color:var(--c-acad)">
+              <details class="tp-item">
+          <summary>
+            <span class="badge acad">Académique</span>
+            <span class="tp-title">Hackathon IA embarquée : reconnaissance de gestes sur STM32</span>
+            <span class="tp-sub">EDU32F103 (STM32F103) · Python, C · Projet de 5<sup>e</sup> année</span>
+          </summary>
+          <div class="tp-body">
+            <p class="meta">Python, C · Binôme avec N. K. Diop · Projet de 5<sup>e</sup> année, Polytech Nice Sophia · Terminé (novembre 2026)</p>
+            <p><strong>Mission :</strong> concevoir et déployer un modèle d’IA embarqué qui reconnaît en temps réel cinq gestes (<em>cercle, haut en bas, bonjour, coup de poing, uppercut</em>) à partir de l’accéléromètre de la carte EDU32F103 (STM32F103, Cortex-M3 sans FPU).</p>
+            <ul>
+              <li><strong>Dataset :</strong> 25 enregistrements continus (3 axes, 20 Hz, environ 24 min), réalisés par 2 participants en variant la vitesse, l’orientation de la carte, la main utilisée et la posture. Annotation sous Label Studio.</li>
+              <li><strong>Prétraitement sans fuite de données :</strong> fenêtres de 2 s (40 échantillons) et découpage temporel en blocs 70 / 15 / 15 % séparés par une marge, pour qu’aucune fenêtre ne chevauche deux ensembles.</li>
+              <li><strong>Augmentation 3D :</strong> les 24 rotations d’un quart de tour de la carte, pour rendre le modèle insensible à la façon de la tenir. S’y ajoutent une variation d’amplitude et un bruit gaussien.</li>
+              <li><strong>Modèle :</strong> CNN 1D compact de 3 109 paramètres (2 convolutions, ReLU, MaxPool, couche linéaire), entraîné sous PyTorch avec une perte pondérée par classe.</li>
+              <li><strong>Quantification et déploiement :</strong> virgule fixe int16, avec des facteurs d’échelle calibrés couche par couche pour éviter la saturation. Les poids occupent 6,2 Ko. Le code C est généré avec Qualia CodeGen puis intégré au firmware STM32.</li>
+            </ul>
+            <p><strong>Résultats :</strong></p>
+            <ul>
+              <li>97,9 % de précision sur notre propre jeu de test.</li>
+              <li>67,1 % sur la carte avec le jeu de test officiel, qui est indépendant (1 228 fenêtres issues d’autres personnes), pour une inférence de 39,1 ms.</li>
+              <li>Reconnaissance des cinq gestes validée en direct.</li>
+              <li>L’écart entre les deux scores met en évidence la difficulté de généraliser à de nouveaux utilisateurs.</li>
+            </ul>
+            <span class="tag">Python</span><span class="tag">C</span><span class="tag">PyTorch</span><span class="tag">CNN 1D</span><span class="tag">Label Studio</span><span class="tag">Augmentation de données</span><span class="tag">Quantification int16</span><span class="tag">Qualia CodeGen</span><span class="tag">STM32F103 (Cortex-M3)</span><span class="tag">Edge AI</span>
+
+            <div class="gallery">
+              <figure>
+                <a href="Images/enregistrement_dataset.png" target="_blank" rel="noopener"><img src="Images/enregistrement_dataset.png" alt="Enregistrement du dataset" loading="lazy"></a>
+                <figcaption>Enregistrement des datasets</figcaption>
+              </figure>
+              <figure>
+                <a href="Images/Labelisation_dataset.png" target="_blank" rel="noopener"><img src="Images/Labelisation_dataset.png" alt="Labélisation des datasets avec Label Studio" loading="lazy"></a>
+                <figcaption>Labélisation avec Label Studio</figcaption>
+              </figure>
+              <figure>
+                <a href="Images/google_colab.png" target="_blank" rel="noopener"><img src="Images/google_colab.png" alt="Entraînement du modèle sur Google Colab" loading="lazy"></a>
+                <figcaption>Entraînement du modèle (Google Colab)</figcaption>
+              </figure>
+              <figure>
+                <a href="Images/matrice_confusion.png" target="_blank" rel="noopener"><img src="Images/matrice_confusion.png" alt="Matrice de confusion du modèle" loading="lazy"></a>
+                <figcaption>Matrice de confusion</figcaption>
+              </figure>
+              <figure>
+                <a href="Images/test.png" target="_blank" rel="noopener"><img src="Images/test.png" alt="Test du modèle sur la carte" loading="lazy"></a>
+                <figcaption>Test du modèle sur la carte</figcaption>
+              </figure>
+              <figure>
+                <a href="Images/outils_de_travail.jpeg" target="_blank" rel="noopener"><img src="Images/outils_de_travail.jpeg" alt="Équipement de travail" loading="lazy"></a>
+                <figcaption>Équipement de travail</figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+
+        <details class="tp-item">
+          <summary>
+            <span class="badge acad">Académique</span>
+            <span class="tp-title">Filtrage numérique du signal — MATLAB</span>
+            <span class="tp-sub">MATLAB · Binôme avec Y. Ommi, ELSE 4A</span>
+          </summary>
+          <div class="tp-body">
+            <p class="meta">Binôme avec Y. Ommi, ELSE 4A · Projet de traitement du signal</p>
+        <p><strong>Mission :</strong> débruiter un signal audio par un filtre passe-bas, en concevant et en comparant cinq familles de filtres numériques à partir des spécifications de gabarit (fp = 2 500 Hz, fsb = 4 000 Hz, Gpbmax = 40 dB, Gpbmin = 37 dB, Gsbmax = −55 dB), puis traiter un signal vocal enregistré par un filtre passe-bas idéal.</p>
+        <ul><li>Calcul des tolérances δ, ε et des gains K<sub>IIR</sub> / K<sub>FIR</sub> à partir des gains en dB, puis détermination de l’ordre et du type de chaque filtre.</li><li><strong>Chebyshev I</strong> (n = 11) et <strong>Chebyshev II</strong> (n = 11) : comparaison des oscillations en bande passante (type I) vs en bande d’arrêt (type II).</li><li><strong>Elliptique</strong> (n = 8) : ordre le plus faible des IIR pour un gabarit donné — le plus favorable du problème.</li><li><strong>Kaiser</strong> (FIR, n = 176) et <strong>Parks-McClellan</strong> (FIR, n = 75) : synthèse par fenêtrage et par méthode d’égalisation des ondulations, comparaison du retard de groupe et de la réponse impulsionnelle.</li><li>Pour chaque filtre : tracé du gain en dB et linéaire, phase, retard de groupe, diagramme pôles-zéros, réponse impulsionnelle, filtrage du signal bruité et écoute comparée.</li><li><strong>Acquisition et traitement de la parole :</strong> enregistrement d’un signal vocal (Fs = 8 kHz, 5 s), ajout de bruit gaussien dans le domaine fréquentiel pour préserver l’information, puis filtrage par un filtre passe-bas idéal centré sur 0 Hz et reconstruction par transformée de Fourier inverse.</li></ul>
+        <p><strong>Résultats :</strong> le filtre elliptique offre le meilleur compromis (ordre le plus bas pour un gabarit identique) ; côté FIR, Parks-McClellan obtient le même gabarit avec un ordre bien plus faible que Kaiser. Le filtre passe-bas idéal appliqué dans le domaine fréquentiel permet de reconstruire le signal vocal en supprimant l’intégralité des composantes hors bande.</p>
+        <span class="tag">MATLAB</span><span class="tag">Chebyshev I / II</span><span class="tag">Elliptique</span><span class="tag">Kaiser</span><span class="tag">Parks-McClellan</span><span class="tag">IIR / FIR</span><span class="tag">FFT / IFFT</span><span class="tag">Traitement du signal</span>
+          </div>
+        </details>
+        <details class="tp-item">
+          <summary>
+            <span class="badge acad">Académique</span>
+            <span class="tp-title">Transmission IRDA asynchrone en VHDL</span>
+            <span class="tp-sub">MAX10 · Quartus · ModelSim</span>
+          </summary>
+          <div class="tp-body">
+            <p class="meta">MAX10, Quartus, ModelSim · Conception sur FPGA</p>
+        <p><strong>Mission :</strong> concevoir la couche physique d’une liaison IRDA en infrarouge — modulateur et démodulateur PPM (<em>Pulse Position Modulation</em>) pour la transmission série asynchrone de caractères (1 start, 8 data, parité paire, 2 stop) — puis assembler et tester la chaîne complète en boucle.</p>
+        <ul><li><strong>Modulateur PPM :</strong> machine d’états ASM (T0/T1), compteurs T (16 cycles par bit, horloge 10 MHz) et I (bits du caractère), génération d’une impulsion de 3/16 de TB quand le bit transmis vaut ‘0’ (<code>TxdIR = carrier AND NOT Txd</code>).</li><li><strong>Démodulateur PPM :</strong> détection du front de start, mesure de la durée du signal sur 16 cycles d’horloge, comparaison du compteur C pour décider la valeur du bit reçu.</li><li><strong>Assemblage structurel</strong> modulateur + démodulateur et testbench VHDL émettant ‘A’ (0x41) puis ‘B’ (0x42) à 10 MHz.</li><li><strong>Synthèse et placement-routage Quartus sur MAX10 :</strong> 28 éléments logiques, 12 registres, 98 mW ; contraintes SDC (horloge 10 MHz, faux chemins sur entrées/sorties asynchrones).</li></ul>
+        <span class="tag">VHDL</span><span class="tag">ASM</span><span class="tag">PPM</span><span class="tag">IRDA</span><span class="tag">ModelSim</span><span class="tag">Quartus</span><span class="tag">MAX10</span><span class="tag">SDC</span>
+          </div>
+        </details>
+        <details class="tp-item">
+          <summary>
+            <span class="badge acad">Académique</span>
+            <span class="tp-title">Application avec interface homme-machine — Jeu du pendu</span>
+            <span class="tp-sub">C · Libsx</span>
+          </summary>
+          <div class="tp-body">
+            <p class="meta">Langage C, bibliothèque Libsx · Projet académique</p>
+        <p><strong>Mission :</strong> concevoir une application avec une interface graphique permettant de jouer au « jeu du pendu ».</p>
+        <p><strong>Résultats :</strong> un jeu fonctionnel avec une interface utilisateur graphique permettant de jouer en entrant les lettres depuis le clavier, de changer de dictionnaire de mots (français ou anglais) et de régler le niveau de difficulté.</p>
+        <span class="tag">C</span><span class="tag">Libsx</span><span class="tag">IHM</span>
+          </div>
+        </details>
+    </div>
+  </div>
+
   <div class="cat-block cat-perso">
     <h3 class="cat">Projets personnels</h3>
     <div class="tp-list" style="--subcat-color:var(--c-perso)">
@@ -406,52 +457,6 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
     </div>
   </div>
   
-  <div class="cat-block cat-acad">
-    <h3 class="cat">Projets académiques</h3>
-    <div class="tp-list" style="--subcat-color:var(--c-acad)">
-        <details class="tp-item">
-          <summary>
-            <span class="badge acad">Académique</span>
-            <span class="tp-title">Filtrage numérique du signal — MATLAB</span>
-            <span class="tp-sub">MATLAB · Binôme avec Y. Ommi, ELSE 4A</span>
-          </summary>
-          <div class="tp-body">
-            <p class="meta">Binôme avec Y. Ommi, ELSE 4A · Projet de traitement du signal</p>
-        <p><strong>Mission :</strong> débruiter un signal audio par un filtre passe-bas, en concevant et en comparant cinq familles de filtres numériques à partir des spécifications de gabarit (fp = 2 500 Hz, fsb = 4 000 Hz, Gpbmax = 40 dB, Gpbmin = 37 dB, Gsbmax = −55 dB), puis traiter un signal vocal enregistré par un filtre passe-bas idéal.</p>
-        <ul><li>Calcul des tolérances δ, ε et des gains K<sub>IIR</sub> / K<sub>FIR</sub> à partir des gains en dB, puis détermination de l’ordre et du type de chaque filtre.</li><li><strong>Chebyshev I</strong> (n = 11) et <strong>Chebyshev II</strong> (n = 11) : comparaison des oscillations en bande passante (type I) vs en bande d’arrêt (type II).</li><li><strong>Elliptique</strong> (n = 8) : ordre le plus faible des IIR pour un gabarit donné — le plus favorable du problème.</li><li><strong>Kaiser</strong> (FIR, n = 176) et <strong>Parks-McClellan</strong> (FIR, n = 75) : synthèse par fenêtrage et par méthode d’égalisation des ondulations, comparaison du retard de groupe et de la réponse impulsionnelle.</li><li>Pour chaque filtre : tracé du gain en dB et linéaire, phase, retard de groupe, diagramme pôles-zéros, réponse impulsionnelle, filtrage du signal bruité et écoute comparée.</li><li><strong>Acquisition et traitement de la parole :</strong> enregistrement d’un signal vocal (Fs = 8 kHz, 5 s), ajout de bruit gaussien dans le domaine fréquentiel pour préserver l’information, puis filtrage par un filtre passe-bas idéal centré sur 0 Hz et reconstruction par transformée de Fourier inverse.</li></ul>
-        <p><strong>Résultats :</strong> le filtre elliptique offre le meilleur compromis (ordre le plus bas pour un gabarit identique) ; côté FIR, Parks-McClellan obtient le même gabarit avec un ordre bien plus faible que Kaiser. Le filtre passe-bas idéal appliqué dans le domaine fréquentiel permet de reconstruire le signal vocal en supprimant l’intégralité des composantes hors bande.</p>
-        <span class="tag">MATLAB</span><span class="tag">Chebyshev I / II</span><span class="tag">Elliptique</span><span class="tag">Kaiser</span><span class="tag">Parks-McClellan</span><span class="tag">IIR / FIR</span><span class="tag">FFT / IFFT</span><span class="tag">Traitement du signal</span>
-          </div>
-        </details>
-        <details class="tp-item">
-          <summary>
-            <span class="badge acad">Académique</span>
-            <span class="tp-title">Transmission IRDA asynchrone en VHDL</span>
-            <span class="tp-sub">MAX10 · Quartus · ModelSim</span>
-          </summary>
-          <div class="tp-body">
-            <p class="meta">MAX10, Quartus, ModelSim · Conception sur FPGA</p>
-        <p><strong>Mission :</strong> concevoir la couche physique d’une liaison IRDA en infrarouge — modulateur et démodulateur PPM (<em>Pulse Position Modulation</em>) pour la transmission série asynchrone de caractères (1 start, 8 data, parité paire, 2 stop) — puis assembler et tester la chaîne complète en boucle.</p>
-        <ul><li><strong>Modulateur PPM :</strong> machine d’états ASM (T0/T1), compteurs T (16 cycles par bit, horloge 10 MHz) et I (bits du caractère), génération d’une impulsion de 3/16 de TB quand le bit transmis vaut ‘0’ (<code>TxdIR = carrier AND NOT Txd</code>).</li><li><strong>Démodulateur PPM :</strong> détection du front de start, mesure de la durée du signal sur 16 cycles d’horloge, comparaison du compteur C pour décider la valeur du bit reçu.</li><li><strong>Assemblage structurel</strong> modulateur + démodulateur et testbench VHDL émettant ‘A’ (0x41) puis ‘B’ (0x42) à 10 MHz.</li><li><strong>Synthèse et placement-routage Quartus sur MAX10 :</strong> 28 éléments logiques, 12 registres, 98 mW ; contraintes SDC (horloge 10 MHz, faux chemins sur entrées/sorties asynchrones).</li></ul>
-        <span class="tag">VHDL</span><span class="tag">ASM</span><span class="tag">PPM</span><span class="tag">IRDA</span><span class="tag">ModelSim</span><span class="tag">Quartus</span><span class="tag">MAX10</span><span class="tag">SDC</span>
-          </div>
-        </details>
-        <details class="tp-item">
-          <summary>
-            <span class="badge acad">Académique</span>
-            <span class="tp-title">Application avec interface homme-machine — Jeu du pendu</span>
-            <span class="tp-sub">C · Libsx</span>
-          </summary>
-          <div class="tp-body">
-            <p class="meta">Langage C, bibliothèque Libsx · Projet académique</p>
-        <p><strong>Mission :</strong> concevoir une application avec une interface graphique permettant de jouer au « jeu du pendu ».</p>
-        <p><strong>Résultats :</strong> un jeu fonctionnel avec une interface utilisateur graphique permettant de jouer en entrant les lettres depuis le clavier, de changer de dictionnaire de mots (français ou anglais) et de régler le niveau de difficulté.</p>
-        <span class="tag">C</span><span class="tag">Libsx</span><span class="tag">IHM</span>
-          </div>
-        </details>
-    </div>
-  </div>
-
   <div class="cat-block cat-tp">
     <h3 class="cat">Travaux pratiques</h3>
     <p class="sub">Cliquez sur un TP pour afficher son contenu. Les TP sont regroupés par matière.</p>
