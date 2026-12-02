@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr"
 <head>
-<meta name="google-site-verification" content="BBTvEomAavhQQBdyd8hST7sQGw20N858b7S0JtNYbLU" />
+<meta name="robots" content="noindex, nofollow"> 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kelly KASSIN - Portfolio</title>
@@ -149,11 +149,194 @@ a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .gallery figcaption{color:var(--mute);font-size:.82rem;margin-top:6px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
 @media (max-width:640px){.proj{grid-template-columns:1fr}.cat-block{padding-left:14px}.tp-item>summary{padding:14px 36px 14px 2px}.tp-item>summary::after{right:8px}}
+
+/* ===== Menu de navigation vertical (à gauche) ===== */
+.vnav{
+  position:fixed;
+  left:clamp(6px,1.6vw,28px);
+  top:50%;
+  transform:translateY(-50%);
+  z-index:200;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+.vnav ul{
+  position:relative;
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+/* rail vertical qui relie les pastilles */
+.vnav ul::before{
+  content:"";
+  position:absolute;
+  left:4px;
+  /* le rail part bien au-delà du 1er et du dernier point,
+     il est rogné par le bord du viewport → trait continu
+     du haut de l'écran jusqu'en bas */
+  top:-100vh;
+  bottom:-100vh;
+  width:2px;
+  background:var(--line);
+  opacity:.55;
+}
+.vnav a{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  height:26px;
+  padding-right:14px;
+  text-decoration:none;
+  color:var(--mute);
+  font-size:.8rem;
+  font-weight:500;
+  line-height:1;
+  border-radius:8px;
+  transition:color .18s ease;
+}
+.vnav .vnav-dot{
+  position:relative;
+  z-index:1;
+  flex:none;
+  width:10px;
+  height:10px;
+  box-sizing:border-box;
+  border-radius:50%;
+  background:var(--bg);
+  border:2px solid var(--line);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),
+             background .18s ease,
+             border-color .18s ease,
+             box-shadow .22s ease;
+}
+.vnav .vnav-label{
+  white-space:nowrap;
+  opacity:.85;
+  transition:opacity .18s ease;
+}
+.vnav a:hover{color:var(--ink)}
+.vnav a:hover .vnav-dot{
+  border-color:var(--acc);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 14%,transparent);
+}
+.vnav a:focus-visible{outline:2px solid var(--acc2);outline-offset:4px}
+.vnav a.active{color:var(--acc);font-weight:600}
+.vnav a.active .vnav-label{opacity:1}
+.vnav a.active .vnav-dot{
+  background:var(--acc);
+  border-color:var(--acc);
+  transform:scale(1.45);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent);
+}
+
+/* Écrans intermédiaires : les libellés deviennent des infobulles (à droite) */
+@media (max-width:1240px){
+  .vnav .vnav-label{
+    position:absolute;
+    left:calc(100% + 14px);
+    top:50%;
+    transform:translateY(-50%) translateX(-6px);
+    opacity:0;
+    pointer-events:none;
+    padding:5px 12px;
+    border-radius:999px;
+    background:var(--card);
+    border:1px solid var(--line);
+    box-shadow:0 8px 22px rgba(6,32,35,.14);
+    color:var(--ink);
+    font-size:.78rem;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  .vnav a:hover .vnav-label,
+  .vnav a:focus-visible .vnav-label{
+    opacity:1;
+    transform:translateY(-50%) translateX(0);
+  }
+}
+
+/* Défilement fluide (désactivé si l'utilisateur préfère moins d'animation) */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .vnav *,.vnav *::before{transition:none!important}
+}
+@media print{.vnav{display:none}}
+
+
+/* ===== Sélecteur de langue (haut droite) ===== */
+.lang-switch{
+  position:fixed;
+  top:calc(env(safe-area-inset-top,0px) + 14px);
+  right:clamp(10px,1.6vw,22px);
+  z-index:210;                    /* au-dessus du vnav (200) */
+  display:flex;
+  align-items:center;
+  gap:2px;
+  padding:3px;
+  border-radius:999px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:0 6px 18px rgba(6,32,35,.10);
+  -webkit-backdrop-filter:blur(6px);
+          backdrop-filter:blur(6px);
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+}
+.lang-switch a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:36px;
+  height:28px;
+  padding:0 10px;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:.04em;
+  line-height:1;
+  text-decoration:none;
+  color:var(--mute);
+  transition:background .18s ease, color .18s ease;
+}
+.lang-switch a:hover{
+  color:var(--ink);
+  background:color-mix(in srgb,var(--acc) 10%,transparent);
+}
+.lang-switch a:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.lang-switch a[aria-current="true"]{
+  background:var(--acc);
+  color:var(--bg);
+}
+@media (max-width:640px){
+  .lang-switch a{min-width:32px;height:26px;padding:0 8px;font-size:.75rem}
+}
+@media print{.lang-switch{display:none}}
 </style>
 </head>
 <body>
+  
+<div class="lang-switch" role="group" aria-label="Langue / Language">
+  <a href="index.html"    hreflang="fr" lang="fr" data-lang="fr">FR</a>
+  <a href="index-en.html" hreflang="en" lang="en" data-lang="en">EN</a>
+</div>
+<nav class="vnav" aria-label="Navigation par section">
+  <ul>
+    <li><a href="#accueil" aria-label="Accueil"><span class="vnav-label" aria-hidden="true">Accueil</span><span class="vnav-dot" aria-hidden="true"></span></a></li>
+    <li><a href="#projets" aria-label="Projets et expériences"><span class="vnav-label" aria-hidden="true">Projets</span><span class="vnav-dot" aria-hidden="true"></span></a></li>
+    <li><a href="#competences" aria-label="Compétences"><span class="vnav-label" aria-hidden="true">Compétences</span><span class="vnav-dot" aria-hidden="true"></span></a></li>
+    <li><a href="#soft-skills" aria-label="Soft skills et langues"><span class="vnav-label" aria-hidden="true">Soft skills</span><span class="vnav-dot" aria-hidden="true"></span></a></li>
+    <li><a href="#parcours" aria-label="Parcours"><span class="vnav-label" aria-hidden="true">Parcours</span><span class="vnav-dot" aria-hidden="true"></span></a></li>
+    <li><a href="#interets" aria-label="Centres d’intérêt"><span class="vnav-label" aria-hidden="true">Intérêts</span><span class="vnav-dot" aria-hidden="true"></span></a></li>
+    <li><a href="#contact" aria-label="Contact"><span class="vnav-label" aria-hidden="true">Contact</span><span class="vnav-dot" aria-hidden="true"></span></a></li>
+  </ul>
+</nav>
+
 <main>
-<header class="hero">
+<header class="hero" id="accueil">
   <h1>Kelly KASSIN</h1>
   <p class="role">Élève-ingénieur en Électronique & Systèmes Embarqués, Polytech Nice Sophia</p>
   <p class="lead">Je programme des microcontrôleurs et des SoC en C : interruptions, acquisition par ADC, pilotes de bus (I2C, SPI), communication sans fil (BLE), sécurité matérielle (TPM, Root of Trust), optimisation de la mémoire et mesure des performances. Je m’intéresse également à l’IA embarquée (régression, réseaux de neurones, PyTorch). Je cherche un stage de fin d’études de 6 mois à partir de février 2027, en logiciel embarqué.</p>
@@ -219,14 +402,14 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
           </summary>
           <div class="tp-body">
             <p class="meta">STM32 Nucleo, C · Projet de 5<sup>e</sup> année — Polytech Nice Sophia · En cours</p>
-        <p><strong>Mission :</strong> concevoir <em>from scratch</em> un composant assurant une communication chiffrée en infrarouge selon le protocole NEC, avec un microcontrôleur STM32 Nucleo maître. L’architecture intègre un module TPM (<code>ST33TPHF2XI2C</code>) faisant office de coffre-fort matériel pour la gestion des clés, ainsi que des interfaces I2C, SPI, un port de debug SWD et un port UART.</p>
+        <p><strong>Mission :</strong> concevoir <em>from scratch</em> un composant assurant une communication chiffrée en infrarouge selon le protocole NEC, avec un microcontrôleur STM32 Nucleo maître. L’architecture intègre un secure element (<code>ATECC608C</code>) faisant office de coffre-fort matériel pour la gestion des clés, ainsi que des interfaces I2C, SPI, un port de debug SWD et un port UART.</p>
         <ul><li><strong>Communication infrarouge NEC :</strong> implémentation complète de la modulation et démodulation NEC (porteuse 38 kHz, encodage des bits par durée d’impulsion), en vue d’une transmission série chiffrée entre deux nœuds embarqués.</li><li><strong>Racine de confiance matérielle :</strong> intégration d’un TPM ST33TPHF2XI2C via I2C, gestion des clés et des opérations cryptographiques dans un coffre-fort matériel — notions de <em>Root of Trust</em> et de stockage sécurisé de secrets.</li><li><strong>Conception bas niveau :</strong> configuration des périphériques du STM32 (I2C, SPI, UART, SWD), mise au point du port de debug SWD pour la programmation et l’inspection en cours d’exécution.</li><li><strong>Chaîne complète :</strong> chiffrement des données applicatives, transmission IR, réception et vérification d’intégrité côté récepteur — mise en évidence des contraintes temps réel d’une liaison sans fil sécurisée.</li></ul>
         <p><strong>Objectif :</strong> maîtriser la chaîne complète d’une communication embarquée sécurisée — depuis la racine de confiance matérielle jusqu’au protocole applicatif — en lien direct avec les enjeux du Secure Boot et de la cryptographie appliquée sur microcontrôleurs ARM.</p>
         <span class="tag">C</span><span class="tag">STM32 Nucleo</span><span class="tag">TPM (ST33TPHF2XI2C)</span><span class="tag">Root of Trust</span><span class="tag">I2C</span><span class="tag">SPI</span><span class="tag">UART</span><span class="tag">SWD</span><span class="tag">IR / NEC</span><span class="tag">Cryptographie embarquée</span>
         
         <div class="gallery">
         <figure>
-          <a href="Images/HW_design_IR_Project0.png" target="_blank" rel="noopener"><img src="Images/HW_design_IR_Project0.png" alt="Architecture Hardware du composant="lazy"></a>
+          <a href="Images/HW_design_IR_Project0.png" target="_blank" rel="noopener"><img src="Images/HW_design_IR_Project0.png" alt="Architecture Hardware du composant" loading="lazy"></a>
           <figcaption>Architecture Hardware du composant</figcaption>
         </figure>
         <figure>
@@ -412,7 +595,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
         <p><strong>Résultats :</strong> la première phase, côté ESP32, est réalisée : le code saisi au keypad s’affiche sur le LCD et peut être lu et écrit depuis un smartphone (nRF Connect). Prochaine étape : mutex sur l’accès au LCD, client BLE et base de données des codes sur le Raspberry Pi. <a href="PROJET_3/rapport_projet_securite_esp32_rpi.pdf">Rapport d’avancement (PDF)</a></p>
         <div class="gallery">
         <figure>
-          <a href="Images/entree_du_code_2A3B.jpg" target="_blank" rel="noopener"><img src="Images/entree_du_code_2A3B.jpg" alt="Entrée du code d'accès 2A3B"="lazy"></a>
+          <a href="Images/entree_du_code_2A3B.jpg" target="_blank" rel="noopener"><img src="Images/entree_du_code_2A3B.jpg" alt="Entrée du code d'accès 2A3B" loading="lazy">
           <figcaption>Entrée du code d'accès 2A3B (nRF Connect)</figcaption>
         </figure>
         <figure>
@@ -456,7 +639,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
         </details>
     </div>
   </div>
-  
+
   <div class="cat-block cat-tp">
     <h3 class="cat">Travaux pratiques</h3>
     <p class="sub">Cliquez sur un TP pour afficher son contenu. Les TP sont regroupés par matière.</p>
@@ -564,7 +747,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
   </div>
 </section>
 
-<section>
+<section id="competences">
   <h2>Compétences</h2>
   <div class="skills">
     <div class="skill-card">
@@ -669,7 +852,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
   </div>
 </section>
 
-<section>
+<section id="soft-skills">
   <h2>Soft skills & langues</h2>
   <div class="two-col">
     <div class="info-card">
@@ -684,7 +867,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
   </div>
 </section>
 
-<section>
+<section id="parcours">
   <h2>Parcours</h2>
   <div class="timeline">
     <div class="tl-item"><span class="tl-date">Avril – Août 2026</span><h3>Stage en logiciel embarqué, Xidian University (Xi’an, Chine)</h3><p>Navigation autonome et cueillette de précision sur robot mobile. <a href="#stage-chine">Voir le détail</a>.</p></div>
@@ -693,7 +876,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
   </div>
 </section>
 
-<section>
+<section id="interets">
   <h2>Centres d’intérêt</h2>
   <div class="interests">
     <div class="interest"><span class="ico" aria-hidden="true">🔧</span><div><h3>Bricolage électronique</h3><p>Réalisation de circuits à partir de composants récupérés et de projets personnels.</p></div></div>
@@ -725,6 +908,70 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
     d.open = true;
     d.addEventListener('toggle', function(){ d.open = true; });
   });
+</script>
+<script>
+(function(){
+  var nav = document.querySelector('.vnav');
+  if(!nav) return;
+
+  var items = [].slice.call(nav.querySelectorAll('a')).map(function(a){
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    return el ? {link:a, el:el} : null;
+  }).filter(Boolean);
+  if(!items.length) return;
+
+  var currentId = null;
+
+  function setActive(id){
+    if(id === currentId) return;
+    currentId = id;
+    items.forEach(function(it){
+      var on = it.el.id === id;
+      it.link.classList.toggle('active', on);
+      if(on){ it.link.setAttribute('aria-current','true'); }
+      else  { it.link.removeAttribute('aria-current'); }
+    });
+  }
+
+  function update(){
+    var probe = window.scrollY + window.innerHeight * 0.35;
+    var found = items[0];
+
+    items.forEach(function(it){
+      var top = it.el.getBoundingClientRect().top + window.scrollY;
+      if(top <= probe) found = it;
+    });
+
+    // En bas de page, on force la dernière rubrique
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8){
+      found = items[items.length - 1];
+    }
+
+    setActive(found.el.id);
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      ticking = true;
+      requestAnimationFrame(function(){ update(); ticking = false; });
+    }
+  }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<script>
+(function(){
+  var sw = document.querySelector('.lang-switch');
+  if(!sw) return;
+  var current = (document.documentElement.lang || 'fr').toLowerCase().slice(0,2);
+  sw.querySelectorAll('a[data-lang]').forEach(function(a){
+    if(a.dataset.lang === current) a.setAttribute('aria-current','true');
+    else                          a.removeAttribute('aria-current');
+  });
+})();
 </script>
 </body>
 </html>
