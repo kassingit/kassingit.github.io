@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2a">
+<meta name="description" content="Portfolio de Kelly Kassin, élève-ingénieur en électronique et systèmes embarqués : firmware, microcontrôleurs, systèmes temps réel, sécurité embarquée et IA embarquée.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kelly Kassin — Logiciel embarqué & Firmware">
+<meta property="og:description" content="Projets en C/C++, STM32, ESP32, FreeRTOS, BLE, sécurité embarquée et Edge AI.">
+<title>Kelly Kassin — Logiciel embarqué & Firmware</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0c1420;--bg2:#111d2b;--panel:#152335;--panel2:#1a2c40;--ink:#edf4fa;
+ --muted:#a7b7c8;--subtle:#71859a;--line:rgba(179,201,220,.16);
+ --accent:#63d5c4;--blue:#8ab9ff;--warm:#ffbf78;--shadow:0 24px 70px rgba(0,0,0,.24);
+ --max:1160px;--radius:18px;color-scheme:dark
+}
+:root[data-theme="light"]{
+ --bg:#f3f6f8;--bg2:#eaf0f4;--panel:#fff;--panel2:#f8fbfd;--ink:#162637;
+ --muted:#526579;--subtle:#718397;--line:rgba(32,58,80,.16);
+ --accent:#087f78;--blue:#346ab4;--warm:#a65d13;--shadow:0 24px 70px rgba(22,45,65,.1);color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 82% 0%,rgba(52,113,143,.16),transparent 34rem),var(--bg);color:var(--ink);font:400 16px/1.7 "DM Sans",sans-serif}
+a{color:inherit}img{max-width:100%}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+.shell{width:min(var(--max),calc(100% - 48px));margin:auto}
+h1,h2,h3,h4{font-family:"Manrope",sans-serif;line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(2.7rem,6.5vw,5.2rem);font-weight:800;margin:16px 0}
+h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;margin:0}
+h3{font-size:1.2rem;font-weight:700;margin:0}
+p{margin:0 0 1rem}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font:500 .75rem "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow:before{content:"";width:26px;height:1px;background:currentColor}
+header.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:800 .95rem "Manrope",sans-serif;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#08201f;font:800 .85rem "DM Mono",monospace}
+.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.8vw,22px);list-style:none;padding:0;margin:0}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.82rem}
+.nav-links a:hover,.nav-links a[aria-current="true"]{color:var(--accent)}
+.theme-toggle{width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);cursor:pointer;font-size:1rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);align-items:center;gap:clamp(38px,7vw,95px);padding:clamp(65px,10vw,125px) 0 85px}
+.hero-copy{max-width:760px}
+h1 span{color:var(--accent)}
+.hero-role{font:500 clamp(1rem,2vw,1.25rem)/1.5 "DM Mono",monospace;color:var(--blue);margin:0 0 22px}
+.hero-lead{max-width:66ch;color:var(--muted);font-size:1.06rem}
+.availability{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:.87rem;margin:5px 0 22px}
+.availability:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 15%,transparent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:45px;padding:10px 16px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-size:.9rem;font-weight:700;transition:.2s}
+.button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.button.primary{background:var(--accent);color:#08201f;border-color:var(--accent)}
+.button.secondary{background:var(--panel)}
+.quick-tags,.tags{display:flex;flex-wrap:wrap;gap:7px}
+.quick-tags span,.tag{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:4px 9px;color:var(--muted);font:400 .75rem "DM Mono",monospace}
+.portrait-wrap{position:relative;width:min(100%,335px);justify-self:end}
+.portrait{aspect-ratio:4/5;overflow:hidden;position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(99,213,196,.16),transparent 48%),linear-gradient(35deg,var(--panel2),var(--panel));box-shadow:var(--shadow)}
+.portrait:before{content:"AJOUTER VOTRE PHOTO";position:absolute;inset:0;display:grid;place-items:center;color:var(--subtle);font:500 .72rem "DM Mono",monospace;letter-spacing:.12em}
+.portrait img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;opacity:0}
+.portrait.has-photo img{opacity:1}
+.portrait-frame{position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--accent);border-radius:22px;z-index:-1;opacity:.7}
+.portrait-note{text-align:right;color:var(--subtle);font:400 .7rem "DM Mono",monospace;margin:26px -10px 0 0}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.section-head p{max-width:58ch;color:var(--muted);margin:12px 0 0}
+.section-index{font:400 .76rem "DM Mono",monospace;color:var(--subtle);white-space:nowrap}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-card{min-width:0;overflow:hidden;background:linear-gradient(155deg,var(--panel),color-mix(in srgb,var(--panel) 82%,var(--bg)));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.project-card:hover{border-color:color-mix(in srgb,var(--accent) 58%,var(--line))}
+.project-image{display:block;width:100%;height:225px;object-fit:cover;background:var(--bg2);border-bottom:1px solid var(--line)}
+.project-image.contain{object-fit:contain;padding:16px}
+.project-body{padding:23px}
+.project-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.project-type{color:var(--accent);font:500 .69rem "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.status{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);font-size:.7rem;white-space:nowrap}
+.status.done{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.status.progress{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 45%,var(--line))}
+.project-card h3{font-size:1.23rem;margin-bottom:10px}
+.project-card p,.project-card li{font-size:.89rem;color:var(--muted)}
+.project-card ul{padding-left:19px;margin:10px 0 15px}
+.project-card li{margin:5px 0}
+.metric-row{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+.metric{padding:9px 11px;background:var(--bg2);border:1px solid var(--line);border-radius:9px}
+.metric strong{display:block;color:var(--accent);font:500 1.08rem "DM Mono",monospace}
+.metric span{display:block;color:var(--subtle);font-size:.68rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}
+.gallery a{display:block;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+.gallery img{display:block;width:100%;height:90px;object-fit:cover;transition:transform .2s}
+.gallery a:hover img{transform:scale(1.04)}
+.details-link{display:inline-flex;gap:7px;align-items:center;color:var(--accent);text-decoration:none;font-size:.84rem;font-weight:700;margin-top:14px}
+.details-link:hover{text-decoration:underline}
+.subsection-title{display:flex;align-items:center;gap:14px;margin:52px 0 19px;font:700 1.2rem "Manrope",sans-serif}
+.subsection-title:after{content:"";height:1px;background:var(--line);flex:1}
+.other-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.other-card{padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.other-card h3{font-size:1.04rem;margin-bottom:8px}
+.other-card p{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.accordion-stack{display:grid;gap:11px}
+details.accordion{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+details.accordion[open]{background:var(--panel2)}
+details.accordion summary{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 21px;cursor:pointer;list-style:none;font-weight:700}
+details.accordion summary::-webkit-details-marker{display:none}
+details.accordion summary:after{content:"+";font:400 1.4rem "DM Mono",monospace;color:var(--accent)}
+details.accordion[open] summary:after{content:"−"}
+.accordion-sub{display:block;color:var(--subtle);font-size:.77rem;font-weight:400;margin-top:4px}
+.accordion-content{padding:0 21px 21px;color:var(--muted);font-size:.88rem}
+.accordion-content ul{padding-left:19px;margin:8px 0}
+.accordion-content li{margin:7px 0}
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.skill-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.skill-card h3{color:var(--blue);font-size:.91rem;margin-bottom:10px}
+.skill-card p{font-size:.87rem;color:var(--muted);margin:0}
+.tools-block{border:1px dashed var(--line);border-radius:14px;padding:22px;margin-top:18px}
+.tools-block h3{font-size:.94rem;margin-bottom:12px}
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.path-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.path-card h3{margin-bottom:20px}
+.timeline{position:relative;padding-left:22px}
+.timeline:before{content:"";position:absolute;top:7px;bottom:7px;left:4px;width:1px;background:var(--line)}
+.timeline-item{position:relative;margin:0 0 22px}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-item:before{content:"";position:absolute;left:-22px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--panel)}
+.timeline-date{display:block;color:var(--accent);font:500 .71rem "DM Mono",monospace;margin-bottom:6px}
+.timeline-item h4{font-size:.98rem;margin:0 0 4px}
+.timeline-item p{font-size:.84rem;color:var(--muted);margin:0}
+.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.about-card{padding:21px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.about-card h3{font-size:.98rem;margin-bottom:12px}
+.about-card p,.about-card li{color:var(--muted);font-size:.87rem}
+.about-card ul{margin:0;padding-left:18px}
+.about-card li{margin:6px 0}
+.language-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:.86rem}
+.language-row:last-child{border:0}
+.contact-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:clamp(24px,5vw,45px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(130deg,var(--panel),var(--panel2))}
+.contact-panel h2{margin:10px 0 13px}
+.contact-panel p{max-width:55ch;color:var(--muted)}
+.contact-list{display:grid;gap:9px}
+.contact-link{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 42%,transparent);text-decoration:none;font-size:.86rem;overflow-wrap:anywhere}
+.contact-link:hover{border-color:var(--accent)}
+.contact-label{display:block;color:var(--subtle);font:500 .64rem "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+footer{padding:28px 0 42px;color:var(--subtle);font-size:.77rem;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:980px){.nav-links{gap:10px}.nav-links a{font-size:.76rem}.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .shell{width:min(calc(100% - 34px),var(--max))}
+ .nav-wrap{min-height:62px;flex-wrap:wrap;padding:9px 0;gap:8px}.brand{margin-right:auto}
+ .nav-links{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:4px 0 5px;scrollbar-width:thin}
+ .nav-links li{flex:none}.nav-links a{white-space:nowrap;font-size:.77rem}
+ .hero{grid-template-columns:1fr;gap:26px;padding:52px 0 60px}
+ .portrait-wrap{grid-row:1;justify-self:start;width:min(45%,205px);margin-left:10px}
+ .portrait-frame{inset:12px -12px -12px 12px}.hero-copy{grid-row:2}
+ section{padding:59px 0}.section-head{display:block}.section-index{display:block;margin-top:12px}
+ .featured-grid,.other-grid,.path-grid{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr 1fr}
+ .contact-panel{grid-template-columns:1fr}
+}
+@media(max-width:500px){.shell{width:calc(100% - 28px)}.skills-grid,.about-grid{grid-template-columns:1fr}.project-body{padding:18px}.project-image{height:190px}.project-meta{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media print{.site-header,.theme-toggle,.actions{display:none!important}body{background:#fff;color:#111}.shell{width:100%}.project-card,.skill-card,.path-card,.about-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="shell nav-wrap">
+  <a class="brand" href="#accueil"><span class="brand-mark">KK</span><span>Kelly Kassin</span></a>
+  <nav aria-label="Navigation principale">
+   <ul class="nav-links">
+    <li><a href="#accueil">Accueil</a></li><li><a href="#projets-phares">Projets phares</a></li>
+    <li><a href="#autres-projets">Autres projets</a></li><li><a href="#competences">Compétences</a></li>
+    <li><a href="#parcours">Parcours</a></li><li><a href="#apropos">À propos</a></li><li><a href="#contact">Contact</a></li>
+   </ul>
+  </nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le thème clair" title="Changer de thème">☼</button>
+ </div>
+</header>
+
+<main>
+<div class="shell">
+ <header class="hero" id="accueil">
+  <div class="hero-copy">
+   <span class="eyebrow">Portfolio · Électronique & systèmes embarqués</span>
+   <h1>Kelly <span>Kassin</span></h1>
+   <p class="hero-role">Ingénieur logiciel embarqué & firmware</p>
+   <p class="hero-lead">Élève-ingénieur à Polytech Nice Sophia, je développe des logiciels embarqués pour microcontrôleurs et plateformes matérielles. Je travaille principalement en C et C++, avec un intérêt particulier pour la programmation bas niveau, les interfaces périphériques, les systèmes temps réel et les communications sans fil. Mes projets explorent également la sécurité embarquée, l’IA en périphérie et l’intégration matériel–logiciel.</p>
+   <p class="availability">Recherche un stage de fin d’études de 6 mois à partir de février 2027</p>
+   <div class="actions">
+    <a class="button primary" href="#projets-phares">Découvrir mes projets ↗</a>
+    <a class="button secondary" href="CV_Kelly_KASSIN.pdf">Consulter mon CV ↓</a>
+    <a class="button secondary" href="#contact">Me contacter</a>
+   </div>
+   <div class="quick-tags"><span>C</span><span>C++</span><span>STM32</span><span>ESP32</span><span>FreeRTOS</span><span>BLE</span><span>I2C · SPI · UART</span></div>
+  </div>
+  <div class="portrait-wrap">
+   <div class="portrait" id="portraitFrame"><img src="Images/profile.webp" alt="Portrait de Kelly Kassin" id="profilePhoto"></div>
+   <div class="portrait-frame" aria-hidden="true"></div>
+   <p class="portrait-note">Électronique · Firmware · Systèmes embarqués</p>
+  </div>
+ </header>
+</div>
+
+<section id="projets-phares">
+ <div class="shell">
+  <div class="section-head"><div><span class="eyebrow">Sélection</span><h2>Projets phares</h2><p>Quatre expériences représentatives du développement firmware, de l’IA embarquée, de la robotique et de la sécurité des systèmes.</p></div><span class="section-index">01 / Réalisations principales</span></div>
+  <div class="featured-grid">
+
+   <article class="project-card">
+    <img class="project-image" src="Images/entree_du_code_2A3B.jpg" alt="Saisie d'un code sur le système de contrôle d'accès ESP32" loading="lazy">
+    <div class="project-body">
+     <div class="project-meta"><span class="project-type">Firmware · Projet personnel</span><span class="status done">Phase 1 terminée</span></div>
+     <h3>Système de contrôle d’accès — ESP32 & BLE</h3>
+     <p>Développement d’un système de contrôle d’accès par code. Le code saisi sur un clavier matriciel 4×4 s’affiche sur un écran LCD, puis est destiné à être transmis en BLE à un Raspberry Pi chargé de vérifier les autorisations.</p>
+     <ul>
+      <li>Écriture du pilote I2C et commande d’un LCD HD44780 via PCF8574, sans bibliothèque d’écran.</li>
+      <li>Balayage du clavier matriciel dans une tâche FreeRTOS dédiée avec anti-rebond.</li>
+      <li>Serveur BLE GATT personnalisé avec NimBLE : service et caractéristique dédiés.</li>
+      <li>Phase 1 réalisée : saisie et affichage du code, échanges BLE vérifiés avec nRF Connect.</li>
+     </ul>
+     <p><strong>Prochaines étapes :</strong> mutex pour l’accès au LCD, client BLE et base de données côté Raspberry Pi. Ces éléments ne sont pas présentés comme achevés.</p>
+     <div class="tags"><span class="tag">C</span><span class="tag">ESP-IDF 6.1</span><span class="tag">ESP32</span><span class="tag">FreeRTOS</span><span class="tag">I2C</span><span class="tag">BLE / NimBLE</span><span class="tag">Raspberry Pi</span></div>
+     <div class="gallery">
+      <a href="Images/entree_du_code_2A3B.jpg" target="_blank" rel="noopener"><img src="Images/entree_du_code_2A3B.jpg" alt="Saisie du code" loading="lazy"></a>
+      <a href="Images/detection_du_BLE_ESP32.png" target="_blank" rel="noopener"><img src="Images/detection_du_BLE_ESP32.png" alt="Détection BLE de l'ESP32" loading="lazy"></a>
+      <a href="Images/ble_code_2a3b.png" target="_blank" rel="noopener"><img src="Images/ble_code_2a3b.png" alt="Réception du code via nRF Connect" loading="lazy"></a>
+     </div>
+     <a class="details-link" href="PROJET_3/rapport_projet_securite_esp32_rpi.pdf">Consulter le rapport d’avancement ↗</a>
+    </div>
+   </article>
+
+   <article class="project-card">
+    <img class="project-image" src="Images/test.png" alt="Test du modèle de reconnaissance de gestes sur STM32" loading="lazy">
+    <div class="project-body">
+     <div class="project-meta"><span class="project-type">Edge AI · Projet académique</span><span class="status done">Terminé · novembre 2026</span></div>
+     <h3>Reconnaissance de gestes par IA embarquée — STM32</h3>
+     <p>Conception et déploiement d’un CNN 1D compact pour reconnaître cinq gestes à partir des données d’un accéléromètre sur une carte EDU32F103 équipée d’un STM32F103 (Cortex‑M3 sans FPU).</p>
+     <ul>
+      <li>Collecte et annotation des données, fenêtres temporelles de 2 s et séparation temporelle train / validation / test pour limiter les fuites de données.</li>
+      <li>Augmentation des données par les 24 rotations d’un quart de tour de la carte, variation d’amplitude et bruit gaussien.</li>
+      <li>Modèle de 3 109 paramètres entraîné sous PyTorch, quantifié en int16 puis intégré en C au firmware avec Qualia CodeGen.</li>
+      <li>Poids du modèle : 6,2 Ko ; reconnaissance des cinq gestes validée en direct sur la carte.</li>
+     </ul>
+     <div class="metric-row">
+      <div class="metric"><strong>97,9 %</strong><span>Test sur le jeu du projet</span></div>
+      <div class="metric"><strong>67,1 %</strong><span>Test officiel indépendant</span></div>
+      <div class="metric"><strong>39,1 ms</strong><span>Temps d’inférence</span></div>
+     </div>
+     <p>L’écart entre les scores met en évidence la difficulté de généralisation à de nouveaux utilisateurs ; les résultats sont donc rapportés avec le contexte de chaque jeu de test.</p>
+     <div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">PyTorch</span><span class="tag">CNN 1D</span><span class="tag">Quantification int16</span><span class="tag">STM32F103</span><span class="tag">Qualia CodeGen</span></div>
+     <div class="gallery">
+      <a href="Images/enregistrement_dataset.png" target="_blank" rel="noopener"><img src="Images/enregistrement_dataset.png" alt="Enregistrement des données" loading="lazy"></a>
+      <a href="Images/Labelisation_dataset.png" target="_blank" rel="noopener"><img src="Images/Labelisation_dataset.png" alt="Annotation du jeu de données" loading="lazy"></a>
+      <a href="Images/matrice_confusion.png" target="_blank" rel="noopener"><img src="Images/matrice_confusion.png" alt="Matrice de confusion" loading="lazy"></a>
+      <a href="Images/google_colab.png" target="_blank" rel="noopener"><img src="Images/google_colab.png" alt="Entraînement du modèle" loading="lazy"></a>
+      <a href="Images/test.png" target="_blank" rel="noopener"><img src="Images/test.png" alt="Test du modèle sur la carte" loading="lazy"></a>
+      <a href="Images/outils_de_travail.jpeg" target="_blank" rel="noopener"><img src="Images/outils_de_travail.jpeg" alt="Équipement de travail" loading="lazy"></a>
+     </div>
+    </div>
+   </article>
+
+   <article class="project-card">
+    <img class="project-image" src="Images/Photo_robot_hiwonder.jpeg" alt="Robot mobile utilisé lors du stage à Xidian University" loading="lazy">
+    <div class="project-body">
+     <div class="project-meta"><span class="project-type">Expérience professionnelle · Chine</span><span class="status done">Stage réalisé</span></div>
+     <h3>Robot agricole autonome — Xidian University</h3>
+     <p>Stage en logiciel embarqué à Xi’an (Chine), d’avril à août 2026, autour d’un robot mobile destiné à la reconnaissance de cultures et à la cueillette de précision.</p>
+     <ul>
+      <li>Navigation autonome et perception avec ROS2, Python, OpenCV et YOLO.</li>
+      <li>Mise au point de la simulation sous Gazebo, puis déploiement sur le robot réel dans un environnement avec obstacles.</li>
+      <li>Réalisation de la chaîne de navigation, de reconnaissance des fruits et légumes mûrs et de cueillette.</li>
+      <li>Résultats rapportés dans le portfolio initial : navigation autonome simulée puis sur robot réel, avec chaîne de reconnaissance et de cueillette opérationnelle.</li>
+     </ul>
+     <div class="tags"><span class="tag">Python</span><span class="tag">ROS2</span><span class="tag">OpenCV</span><span class="tag">YOLO</span><span class="tag">Gazebo</span><span class="tag">Robotique</span></div>
+     <div class="gallery">
+      <a href="Images/Photo_robot_hiwonder.jpeg" target="_blank" rel="noopener"><img src="Images/Photo_robot_hiwonder.jpeg" alt="Robot mobile" loading="lazy"></a>
+      <a href="Images/Dectection_de_couleur_par_hiwonder.jpg" target="_blank" rel="noopener"><img src="Images/Dectection_de_couleur_par_hiwonder.jpg" alt="Détection de couleur" loading="lazy"></a>
+      <a href="Images/strawberry_detection.jpg.png" target="_blank" rel="noopener"><img src="Images/strawberry_detection.jpg.png" alt="Détection de fraises" loading="lazy"></a>
+      <a href="Images/yolo_detection_de_poivron.png" target="_blank" rel="noopener"><img src="Images/yolo_detection_de_poivron.png" alt="Détection de poivrons" loading="lazy"></a>
+      <a href="Images/navigation_sur_gazebo_&_Rviz.png" target="_blank" rel="noopener"><img src="Images/navigation_sur_gazebo_&_Rviz.png" alt="Simulation de navigation avec Gazebo et RViz" loading="lazy"></a>
+     </div>
+    </div>
+   </article>
+
+   <article class="project-card">
+    <img class="project-image contain" src="Images/HW_design_IR_Project0.png" alt="Architecture matérielle du projet de communication infrarouge sécurisée" loading="lazy">
+    <div class="project-body">
+     <div class="project-meta"><span class="project-type">Firmware bas niveau · Projet de 5e année</span><span class="status progress">En cours</span></div>
+     <h3>Communication infrarouge sécurisée — STM32</h3>
+     <p>Conception d’une liaison infrarouge sécurisée autour d’un STM32 Nucleo maître, avec un élément sécurisé <strong>ATECC608C</strong> pour la protection matérielle des clés et les opérations cryptographiques.</p>
+     <ul>
+      <li>Implémentation de la modulation et de la démodulation du protocole NEC, avec porteuse à 38 kHz et codage des bits par durée d’impulsion.</li>
+      <li>Intégration de l’ATECC608C dans l’architecture de sécurité du projet.</li>
+      <li>Configuration et mise au point des interfaces I2C, SPI et UART, ainsi que du port de debug SWD.</li>
+      <li>Travail sur la chaîne de communication chiffrée, de la gestion des clés à la transmission et à la vérification côté réception.</li>
+     </ul>
+     <p><strong>État :</strong> projet en cours. La description ne revendique pas la validation finale de la chaîne complète.</p>
+     <div class="tags"><span class="tag">C</span><span class="tag">STM32 Nucleo</span><span class="tag">ATECC608C</span><span class="tag">IR / NEC</span><span class="tag">38 kHz</span><span class="tag">I2C · SPI · UART</span><span class="tag">SWD</span><span class="tag">Cryptographie embarquée</span></div>
+     <div class="gallery">
+      <a href="Images/HW_design_IR_Project0.png" target="_blank" rel="noopener"><img src="Images/HW_design_IR_Project0.png" alt="Architecture matérielle" loading="lazy"></a>
+      <a href="Images/Schematic1.png" target="_blank" rel="noopener"><img src="Images/Schematic1.png" alt="Schéma électronique" loading="lazy"></a>
+      <a href="Images/PCB1.png" target="_blank" rel="noopener"><img src="Images/PCB1.png" alt="Réalisation du circuit imprimé" loading="lazy"></a>
+      <a href="Images/3D_form.png" target="_blank" rel="noopener"><img src="Images/3D_form.png" alt="Vue 3D du circuit" loading="lazy"></a>
+      <a href="Images/Jlcpcb.png" target="_blank" rel="noopener"><img src="Images/Jlcpcb.png" alt="Carte sur JLCPCB" loading="lazy"></a>
+     </div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="autres-projets">
+ <div class="shell">
+  <div class="section-head"><div><span class="eyebrow">Compléments</span><h2>Autres projets</h2><p>Des réalisations complémentaires qui montrent l’étendue des sujets abordés au cours de la formation et des projets personnels.</p></div><span class="section-index">02 / Projets complémentaires</span></div>
+  <div class="other-grid">
+   <article class="other-card">
+    <h3>Surveillance vidéo sans fil sur ESP32</h3>
+    <p>Firmware sur ESP32-WROVER pour l’acquisition et la transmission vidéo via un serveur HTTP embarqué en Wi‑Fi, associé à une application C++ / GTK4 multithread intégrant YOLO / ONNX et FFmpeg pour l’affichage et le dénombrement de personnes.</p>
+    <div class="tags"><span class="tag">C++</span><span class="tag">ESP32-WROVER</span><span class="tag">PlatformIO</span><span class="tag">GTK4</span><span class="tag">Wi‑Fi / HTTP</span><span class="tag">ONNX Runtime</span><span class="tag">FFmpeg</span><span class="tag">YOLO</span></div>
+    <div class="gallery">
+     <a href="Images/Esp32_monitor_detectionPersonne.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_detectionPersonne.png" alt="Détection de personnes" loading="lazy"></a>
+     <a href="Images/Esp32_monitor_fenetre_Apropos.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_fenetre_Apropos.png" alt="Fenêtre à propos" loading="lazy"></a>
+     <a href="Images/Esp32_monitor_no_data.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_no_data.png" alt="État sans flux vidéo" loading="lazy"></a>
+    </div>
+   </article>
+   <article class="other-card">
+    <h3>Transmission IRDA asynchrone en VHDL</h3>
+    <p>Conception sur FPGA MAX10 d’un modulateur et démodulateur PPM pour une transmission série asynchrone (start, 8 bits, parité paire, 2 stop), avec assemblage de la chaîne et testbench sous ModelSim.</p>
+    <div class="tags"><span class="tag">VHDL</span><span class="tag">PPM</span><span class="tag">IRDA</span><span class="tag">MAX10</span><span class="tag">Quartus</span><span class="tag">ModelSim</span></div>
+   </article>
+   <article class="other-card">
+    <h3>Filtrage numérique du signal — MATLAB</h3>
+    <p>Conception et comparaison de filtres Chebyshev I / II, elliptique, Kaiser et Parks‑McClellan, puis analyse des réponses et débruitage d’un signal vocal. Le filtre elliptique présente le plus faible ordre IIR pour le gabarit étudié ; Parks‑McClellan réduit l’ordre par rapport à Kaiser côté FIR.</p>
+    <div class="tags"><span class="tag">MATLAB</span><span class="tag">FIR / IIR</span><span class="tag">FFT / IFFT</span><span class="tag">Traitement du signal</span></div>
+   </article>
+   <article class="other-card">
+    <h3>Application graphique — Jeu du pendu</h3>
+    <p>Application en C avec interface graphique permettant de jouer au pendu, de choisir un dictionnaire français ou anglais et de régler la difficulté.</p>
+    <div class="tags"><span class="tag">C</span><span class="tag">Libsx</span><span class="tag">IHM</span></div>
+   </article>
+  </div>
+
+  <h3 class="subsection-title">Travaux pratiques & bases techniques</h3>
+  <p class="muted" style="max-width:72ch;margin:-7px 0 20px">Les travaux pratiques sont regroupés par domaine et repliés par défaut pour garder les projets les plus représentatifs au premier plan.</p>
+  <div class="accordion-stack">
+   <details class="accordion">
+    <summary><span>IA & apprentissage automatique<span class="accordion-sub">Régression · réseaux neuronaux · classification · PyTorch</span></span></summary>
+    <div class="accordion-content">
+     <ul>
+      <li><strong>Régression linéaire :</strong> implémentation from scratch avec NumPy et descente de gradient, calcul des métriques RMSE / MAE et étude du surapprentissage par ajustement polynomial.</li>
+      <li><strong>Neurone artificiel et régression logistique :</strong> fonctions d’activation, propagation avant, perte BCE, gradients et évaluation par matrice de confusion, précision et rappel sur le jeu Breast Cancer.</li>
+      <li><strong>MLP sur XOR :</strong> implémentation manuelle d’un réseau [2 → 4 → 1] avec rétropropagation ; résultat d’environ 99 % sur le jeu synthétique étudié, contre environ 51 % pour un neurone unique.</li>
+      <li><strong>Classification MNIST avec PyTorch :</strong> MLP avec couche entièrement connectée 128, ReLU et Dropout, entraîné avec CrossEntropyLoss et Adam ; précision d’environ 98 % rapportée sur le jeu de test du TP.</li>
+     </ul>
+     <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">PyTorch</span><span class="tag">MNIST</span></div>
+    </div>
+   </details>
+   <details class="accordion">
+    <summary><span>Conception SoC & FPGA<span class="accordion-sub">C bare-metal · VHDL · interruptions · périphériques</span></span></summary>
+    <div class="accordion-content">
+     <ul>
+      <li><strong>Passage piéton sur SoC FPGA :</strong> application temps réel en C bare-metal avec machine à états, interruptions timer / boutons PIO, configuration du GIC et lecture ADC avec hystérésis pour distinguer les modes jour et nuit.</li>
+      <li><strong>Signalisateur de chantier sur Nios II :</strong> rampe de LED à vitesse réglable, affichage 7 segments, tâche périodique et interruptions ; programme limité à 20 Ko avec mesure de la taille des sections.</li>
+      <li><strong>Moteur pas à pas sur FPGA :</strong> périphérique Avalon sur mesure, séquenceur à machine de Moore, modes mono et biphasé, diviseur de fréquence réglable, simulation et validation avec SignalTap.</li>
+     </ul>
+     <div class="tags"><span class="tag">C</span><span class="tag">VHDL</span><span class="tag">Nios II</span><span class="tag">Avalon</span><span class="tag">Quartus</span><span class="tag">SignalTap</span></div>
+    </div>
+   </details>
+   <details class="accordion">
+    <summary><span>Architecture processeur & Linux embarqué<span class="accordion-sub">ARM Cortex-A9 · Zedboard · caches · DDR / BRAM · noyau Linux</span></span></summary>
+    <div class="accordion-content">
+     <ul>
+      <li><strong>Évaluation des performances sur ARM Cortex-A9 :</strong> comparaison de copies mémoire avec caches L1 / L2, DDR et BRAM, et analyse des transactions du bus AXI4 sur Zedboard.</li>
+      <li><strong>Développement avancé sur Zedboard :</strong> cross-compilation d’applications C, exécution en espace utilisateur et en espace noyau, manipulation des ressources matérielles et développement de modules Linux.</li>
+     </ul>
+     <div class="tags"><span class="tag">ARM Cortex-A9</span><span class="tag">Zedboard</span><span class="tag">Vivado / Vitis</span><span class="tag">Linux embarqué</span><span class="tag">AXI4</span></div>
+    </div>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section id="competences">
+ <div class="shell">
+  <div class="section-head"><div><span class="eyebrow">Savoir-faire</span><h2>Compétences techniques</h2><p>Une lecture par domaines techniques, avec le développement logiciel embarqué au centre et les domaines complémentaires ensuite.</p></div><span class="section-index">03 / Compétences</span></div>
+  <div class="skills-grid">
+   <article class="skill-card"><h3>Programmation embarquée</h3><p>C, C++, Python. Développement firmware, programmation bas niveau, gestion des périphériques et intégration matériel / logiciel.</p></article>
+   <article class="skill-card"><h3>Microcontrôleurs & temps réel</h3><p>STM32, ESP32, FreeRTOS. Tâches, interruptions, ordonnancement et développement sur plateformes à ressources contraintes.</p></article>
+   <article class="skill-card"><h3>Interfaces & communications</h3><p>I2C, SPI, UART, BLE / GATT / NimBLE, Wi‑Fi et HTTP. Intégration de périphériques et communications entre systèmes.</p></article>
+   <article class="skill-card"><h3>Linux embarqué & SoC</h3><p>Linux embarqué, cross-compilation, espace utilisateur / noyau, modules Linux, Zedboard / Zynq et ARM Cortex-A9.</p></article>
+   <article class="skill-card"><h3>Sécurité embarquée</h3><p>ATECC608C dans le projet de communication infrarouge ; TPM (ST33TPHF2XI2C) et notions de Root of Trust dans le contexte séparé de la compétence TPM ; cryptographie appliquée et debug SWD.</p></article>
+   <article class="skill-card"><h3>IA embarquée & vision</h3><p>PyTorch, CNN 1D, quantification int16, Qualia CodeGen, OpenCV, YOLO et ONNX Runtime. Entraînement, évaluation et déploiement.</p></article>
+   <article class="skill-card"><h3>FPGA & description matérielle</h3><p>VHDL, MAX10, Nios II, SoC FPGA, logique séquentielle, périphériques et bus Avalon / AXI4.</p></article>
+   <article class="skill-card"><h3>Traitement du signal</h3><p>Filtres FIR / IIR, Chebyshev, elliptique, Kaiser, Parks‑McClellan, FFT et analyse spectrale.</p></article>
+   <article class="skill-card"><h3>Électronique & plateformes</h3><p>STM32 Nucleo, ESP32-WROVER, Raspberry Pi, Zedboard, cartes FPGA et intégration de composants périphériques.</p></article>
+  </div>
+  <div class="tools-block"><h3>Environnements & outils utilisés</h3><div class="tags">
+   <span class="tag">ESP-IDF</span><span class="tag">STM32CubeMX</span><span class="tag">STM32CubeIDE</span><span class="tag">PlatformIO</span><span class="tag">Keil</span><span class="tag">Vivado</span><span class="tag">Vitis</span><span class="tag">Quartus</span><span class="tag">ModelSim</span><span class="tag">PyTorch</span><span class="tag">scikit-learn</span><span class="tag">Label Studio</span><span class="tag">Gazebo</span><span class="tag">MATLAB</span><span class="tag">KiCad</span>
+  </div></div>
+  <p class="muted" style="font-size:.81rem;margin-top:14px">Les compétences sont présentées par domaine d’application, sans attribuer de niveaux de maîtrise non évalués.</p>
+ </div>
+</section>
+
+<section id="parcours">
+ <div class="shell">
+  <div class="section-head"><div><span class="eyebrow">Expérience & formation</span><h2>Parcours</h2><p>Le stage international est séparé de la formation pour rendre l’expérience professionnelle immédiatement visible.</p></div><span class="section-index">04 / Parcours</span></div>
+  <div class="path-grid">
+   <article class="path-card">
+    <h3>Expérience professionnelle</h3>
+    <div class="timeline">
+     <div class="timeline-item"><span class="timeline-date">Avril — Août 2026</span><h4>Stagiaire en logiciel embarqué</h4><p><strong>Xidian University · Xi’an, Chine</strong><br>Robotique agricole, navigation autonome, perception et cueillette de précision. ROS2, Python, OpenCV, YOLO et Gazebo.</p></div>
+    </div>
+   </article>
+   <article class="path-card">
+    <h3>Formation</h3>
+    <div class="timeline">
+     <div class="timeline-item"><span class="timeline-date">2024 — 2027</span><h4>Diplôme d’ingénieur</h4><p><strong>Polytech Nice Sophia</strong><br>Électronique & systèmes embarqués : microcontrôleurs, SoC FPGA, Linux embarqué, temps réel, C / C++, IA et sécurité embarquées.</p></div>
+     <div class="timeline-item"><span class="timeline-date">2022 — 2024</span><h4>Classes préparatoires MP</h4><p><strong>ESTEM · Maroc</strong><br>Formation en mathématiques et physique, préparation aux concours d’entrée aux écoles d’ingénieurs.</p></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="apropos">
+ <div class="shell">
+  <div class="section-head"><div><span class="eyebrow">Profil</span><h2>À propos</h2></div><span class="section-index">05 / Informations complémentaires</span></div>
+  <div class="about-grid">
+   <article class="about-card"><h3>Qualités personnelles</h3><ul><li>Esprit analytique</li><li>Curiosité technique</li><li>Rigueur et méthodologie</li></ul></article>
+   <article class="about-card"><h3>Langues</h3><div class="language-row"><span>Français</span><span>Langue maternelle</span></div><div class="language-row"><span>Anglais</span><span>B1</span></div></article>
+   <article class="about-card"><h3>Centres d’intérêt</h3><ul><li>Bricolage électronique et projets personnels</li><li>Basketball</li><li>Lecture scientifique et technique</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="shell">
+  <div class="contact-panel">
+   <div><span class="eyebrow">Échangeons</span><h2>Construisons des systèmes utiles.</h2><p>Je recherche un stage de fin d’études de six mois à partir de février 2027, dans le développement logiciel embarqué ou firmware.</p><a class="button primary" href="mailto:kassinkelly87@gmail.com">Me contacter par e-mail ↗</a></div>
+   <div class="contact-list">
+    <a class="contact-link" href="mailto:kassinkelly87@gmail.com"><span>✉</span><span><span class="contact-label">E-mail</span>kassinkelly87@gmail.com</span></a>
+    <a class="contact-link" href="tel:+33759887758"><span>⌕</span><span><span class="contact-label">Téléphone</span>+33 7 59 88 77 58</span></a>
+    <a class="contact-link" href="https://github.com/kassingit" target="_blank" rel="noopener"><span>⌘</span><span><span class="contact-label">GitHub</span>github.com/kassingit</span></a>
+    <a class="contact-link" href="https://www.linkedin.com/in/kelly-kassin-b4621b380" target="_blank" rel="noopener"><span>in</span><span><span class="contact-label">LinkedIn</span>Kelly Kassin</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="shell"><span>© <span id="year"></span> Kelly Kassin · Portfolio</span><span>Logiciel embarqué · Firmware · Systèmes</span></footer>
+<script>
+const photo=document.getElementById('profilePhoto'),frame=document.getElementById('portraitFrame');
+photo.addEventListener('load',()=>frame.classList.add('has-photo'));
+photo.addEventListener('error',()=>frame.classList.remove('has-photo'));
+const themeButton=document.getElementById('themeToggle');
+themeButton.addEventListener('click',()=>{
+ const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+ document.documentElement.dataset.theme=next;
+ themeButton.textContent=next==='light'?'☾':'☼';
+ themeButton.setAttribute('aria-label',next==='light'?'Activer le thème sombre':'Activer le thème clair');
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+const nav=[...document.querySelectorAll('.nav-links a')];
+const sections=nav.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting) nav.forEach(a=>{
+   const active=a.getAttribute('href')==='#'+entry.target.id;
+   if(active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+  });
+ });
+},{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>

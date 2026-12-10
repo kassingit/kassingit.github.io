@@ -340,7 +340,7 @@ html{scroll-behavior:smooth}
 <header class="hero" id="accueil">
   <h1>Kelly KASSIN</h1>
   <p class="role">Élève-ingénieur en Électronique & Systèmes Embarqués, Polytech Nice Sophia</p>
-  <p class="lead">Je programme des microcontrôleurs et des SoC en C : interruptions, acquisition par ADC, pilotes de bus (I2C, SPI), communication sans fil (BLE), sécurité matérielle (TPM, Root of Trust), optimisation de la mémoire et mesure des performances. Je m’intéresse également à l’IA embarquée (régression, réseaux de neurones, PyTorch). Je cherche un stage de fin d’études de 6 mois à partir de février 2027, en logiciel embarqué.</p>
+  <p class="lead">Je programme des microcontrôleurs et des SoC en C : interruptions, acquisition par ADC, pilotes de bus, communication sans fil (BLE), sécurité matérielle (TPM, Root of Trust), optimisation de la mémoire et mesure des performances. Je m’intéresse également à l’IA embarquée (régression, réseaux de neurones, PyTorch). Je cherche un stage de fin d’études de 6 mois à partir de février 2027, en logiciel embarqué.</p>
   <div class="btns"><a class="btn main" href="#projets">Voir mes projets</a><a class="btn" href="CV_Kelly_KASSIN.pdf">Télécharger mon CV</a><a class="btn" href="#contact">Me contacter</a></div>
 
 <ul class="chips">
@@ -403,10 +403,10 @@ html{scroll-behavior:smooth}
           </summary>
           <div class="tp-body">
             <p class="meta">STM32 Nucleo, C · Projet de 5<sup>e</sup> année — Polytech Nice Sophia · En cours</p>
-        <p><strong>Mission :</strong> concevoir <em>from scratch</em> un composant assurant une communication chiffrée en infrarouge selon le protocole NEC, avec un microcontrôleur STM32 Nucleo maître. L’architecture intègre un secure element (<code>ATECC608C</code>) faisant office de coffre-fort matériel pour la gestion des clés, ainsi que des interfaces I2C, SPI, un port de debug SWD et un port UART.</p>
-        <ul><li><strong>Communication infrarouge NEC :</strong> implémentation complète de la modulation et démodulation NEC (porteuse 38 kHz, encodage des bits par durée d’impulsion), en vue d’une transmission série chiffrée entre deux nœuds embarqués.</li><li><strong>Racine de confiance matérielle :</strong> intégration d’un TPM ST33TPHF2XI2C via I2C, gestion des clés et des opérations cryptographiques dans un coffre-fort matériel — notions de <em>Root of Trust</em> et de stockage sécurisé de secrets.</li><li><strong>Conception bas niveau :</strong> configuration des périphériques du STM32 (I2C, SPI, UART, SWD), mise au point du port de debug SWD pour la programmation et l’inspection en cours d’exécution.</li><li><strong>Chaîne complète :</strong> chiffrement des données applicatives, transmission IR, réception et vérification d’intégrité côté récepteur — mise en évidence des contraintes temps réel d’une liaison sans fil sécurisée.</li></ul>
+        <p><strong>Mission :</strong> concevoir <em>from scratch</em> un composant assurant une communication chiffrée en infrarouge selon le protocole NEC, avec un microcontrôleur STM32 Nucleo maître. L’architecture intègre un secure element (<code>ATECC608C</code>) faisant office de coffre-fort matériel pour la gestion des clés, ainsi qu'un interface I2C, un port de debug SWD et un port UART.</p>
+        <ul><li><strong>Communication infrarouge NEC :</strong> implémentation complète de la modulation et démodulation NEC (porteuse 38 kHz, encodage des bits par durée d’impulsion), en vue d’une transmission série chiffrée entre deux nœuds embarqués.</li><li><strong>Racine de confiance matérielle :</strong> intégration d’un Secure Element ATECC608C via I2C, gestion des clés et des opérations cryptographiques dans un coffre-fort matériel — notions de <em>Root of Trust</em> et de stockage sécurisé de secrets.</li><li><strong>Conception bas niveau :</strong> configuration des périphériques du STM32 (I2C, UART, SWD), mise au point du port de debug SWD pour la programmation et l’inspection en cours d’exécution.</li><li><strong>Chaîne complète :</strong> chiffrement des données applicatives, transmission IR, réception et vérification d’intégrité côté récepteur — mise en évidence des contraintes temps réel d’une liaison sans fil sécurisée.</li></ul>
         <p><strong>Objectif :</strong> maîtriser la chaîne complète d’une communication embarquée sécurisée — depuis la racine de confiance matérielle jusqu’au protocole applicatif — en lien direct avec les enjeux du Secure Boot et de la cryptographie appliquée sur microcontrôleurs ARM.</p>
-        <span class="tag">C</span><span class="tag">STM32 Nucleo</span><span class="tag">TPM (ST33TPHF2XI2C)</span><span class="tag">Root of Trust</span><span class="tag">I2C</span><span class="tag">SPI</span><span class="tag">UART</span><span class="tag">SWD</span><span class="tag">IR / NEC</span><span class="tag">Cryptographie embarquée</span>
+        <span class="tag">C</span><span class="tag">STM32 Nucleo</span><span class="tag">Secure Element ATECC608C</span><span class="tag">Root of Trust</span><span class="tag">I2C</span><span class="tag">UART</span><span class="tag">SWD</span><span class="tag">IR / NEC</span><span class="tag">Cryptographie embarquée</span>
         
         <div class="gallery">
         <figure>
@@ -780,7 +780,6 @@ html{scroll-behavior:smooth}
       <h3>Protocoles &amp; communication</h3>
       <ul class="skill-pills">
         <li>I2C (pilote protocole)</li>
-        <li>SPI</li>
         <li>UART</li>
         <li>BLE (GATT, NimBLE)</li>
         <li>WiFi / HTTP</li>
