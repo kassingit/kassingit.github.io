@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr"
 <head>
 <meta name="robots" content="noindex, nofollow"> 
 <meta charset="utf-8">
@@ -41,28 +41,22 @@ a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .cover img{aspect-ratio:5/2;object-fit:cover}
 .cap{color:var(--mute);font-size:.85rem;margin:10px 0 0}
 .sub{color:var(--mute);margin:0 0 18px}
-
-/* ===== Vue d'ensemble : les 4 piliers ===== */
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:8px 0 8px}
-.pillar-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:12px;padding:16px 18px;transition:transform .15s ease,box-shadow .15s ease}
-.pillar-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,33,43,.08)}
-.pillar-card:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-.pillar-card h3{margin:0 0 4px;font-family:"IBM Plex Sans",sans-serif;font-size:1.02rem;font-weight:600}
-.pillar-card p{margin:0;color:var(--mute);font-size:.88rem;line-height:1.45}
-.p-fw{--pc:var(--c-acad)}.p-sec{--pc:var(--c-encours)}.p-ai{--pc:var(--c-ia)}.p-hw{--pc:var(--c-tp)}
-
-.cat-block{border-left:4px solid var(--cat-color);padding-left:22px;margin:40px 0 0}
-.cat-fw{--cat-color:var(--c-acad)}.cat-sec{--cat-color:var(--c-encours)}.cat-ai{--cat-color:var(--c-ia)}.cat-hw{--cat-color:var(--c-tp)}
-.cat-block .tp-list{--subcat-color:var(--cat-color)}
+.cat-block{border-left:4px solid var(--cat-color);padding-left:22px;margin:36px 0 0}
+.cat-block:first-of-type{margin-top:8px}
+.cat-tp{--cat-color:var(--c-tp)}.cat-perso{--cat-color:var(--c-perso)}.cat-acad{--cat-color:var(--c-acad)}.cat-stage{--cat-color:var(--c-stage)}.cat-encours{--cat-color:var(--c-encours)}
 .cat{margin:0 0 4px;font-size:1.25rem;display:flex;align-items:center;gap:12px;font-family:"IBM Plex Serif",Georgia,serif}
 .cat::after{content:"";flex:1;height:1px;background:var(--cat-color);opacity:.3}
-.cat-desc{color:var(--mute);font-size:.92rem;margin:0 0 12px}
 .badge{display:inline-block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--card);vertical-align:middle}
 .badge.tp{border-color:var(--item-color,var(--c-tp));color:var(--item-color,var(--c-tp))}
 .badge.acad{border-color:var(--c-acad);color:var(--c-acad)}
 .badge.perso{border-color:var(--c-perso);color:var(--c-perso)}
 .badge.stage{border-color:var(--c-stage);background:var(--c-stage);color:var(--bg)}
 .badge.encours{border-color:var(--c-encours);background:var(--c-encours);color:var(--bg)}
+.proj{display:grid;grid-template-columns:230px 1fr;gap:6px 28px;padding:22px 0;border-top:1px solid var(--line)}
+.proj .meta{color:var(--mute);font-size:.9rem}
+.proj ul{margin:8px 0 0;padding-left:18px}
+.proj li{margin:3px 0}
+.proj strong{font-weight:600}
 .tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:1px 8px;margin:6px 6px 0 0}
 .tp-list{margin-top:8px;border-top:1px solid var(--line)}
 .tp-item{border-bottom:1px solid var(--line);--item-color:var(--subcat-color,var(--c-tp))}
@@ -74,10 +68,21 @@ a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .tp-item>summary:focus-visible{outline:3px solid var(--item-color);outline-offset:-3px}
 .tp-item>summary::after{content:"";position:absolute;right:14px;top:50%;width:10px;height:10px;border-right:2px solid var(--item-color);border-bottom:2px solid var(--item-color);transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
 .tp-item[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
-/* Projets phares : toujours ouverts, non repliables */
-.tp-item.static>summary{pointer-events:none;cursor:default;padding-right:4px}
-.tp-item.static>summary::after{display:none}
-.tp-item.static>summary:hover{background:none}
+.cat-stage .tp-item>summary,
+.cat-acad  .tp-item>summary,
+.cat-perso .tp-item>summary,
+.cat-encours .tp-item>summary{pointer-events:none;cursor:default;padding-right:4px}
+
+.cat-stage .tp-item>summary::after,
+.cat-acad  .tp-item>summary::after,
+.cat-perso .tp-item>summary::after,
+.cat-encours .tp-item>summary::after{display:none}
+
+.cat-stage .tp-item>summary:hover,
+.cat-acad  .tp-item>summary:hover,
+.cat-perso .tp-item>summary:hover,
+.cat-encours .tp-item>summary:hover{background:none}
+.tp-body{animation:none}
 .tp-item .tp-title{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.05rem;flex:1 1 auto;min-width:200px}
 .tp-item .tp-sub{color:var(--mute);font-size:.82rem;flex:1 1 100%;margin-top:4px}
 @media (min-width:640px){.tp-item .tp-sub{flex:0 0 auto;margin-top:0;text-align:right}}
@@ -86,10 +91,13 @@ a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .tp-body p{margin:0 0 10px}
 .tp-body ul{margin:8px 0 10px;padding-left:18px}
 .tp-body li{margin:3px 0}
-.tp-body .meta{color:var(--mute);font-size:.9rem;margin:0 0 10px}
+.tp-subcat{margin-top:32px}
+.tp-subcat:first-of-type{margin-top:16px}
+.tp-subcat-title{font-family:"IBM Plex Sans",sans-serif;font-size:1rem;font-weight:600;margin:0 0 4px;color:var(--subcat-color,var(--c-tp));display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--subcat-color,var(--c-tp)) 35%,transparent);letter-spacing:.01em;text-transform:uppercase}
+.tp-subcat-title::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--subcat-color,var(--c-tp));flex:none}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
 .skill-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
-.skill-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pc,var(--acc))}
+.skill-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
 .skill-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,33,43,.08)}
 .skill-card h3{margin:0 0 12px;font-family:"IBM Plex Sans",sans-serif;font-size:.95rem;font-weight:600;letter-spacing:.01em;text-transform:uppercase;color:var(--mute)}
 .skill-pills{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
@@ -123,6 +131,7 @@ a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .interest .ico{font-size:1.4rem;line-height:1;flex:none}
 .interest h3{margin:0 0 4px;font-family:"IBM Plex Sans",sans-serif;font-size:.95rem;font-weight:600}
 .interest p{margin:0;color:var(--mute);font-size:.88rem}
+.tp-body .meta{color:var(--mute);font-size:.9rem;margin:0 0 10px}
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:8px}
 .contact-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;text-decoration:none;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
 .contact-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,33,43,.08);border-color:var(--acc)}
@@ -139,7 +148,7 @@ a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .gallery a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:10px}
 .gallery figcaption{color:var(--mute);font-size:.82rem;margin-top:6px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
-@media (max-width:640px){.cat-block{padding-left:14px}.tp-item>summary{padding:14px 36px 14px 2px}.tp-item>summary::after{right:8px}.tp-item.static>summary{padding-right:2px}}
+@media (max-width:640px){.proj{grid-template-columns:1fr}.cat-block{padding-left:14px}.tp-item>summary{padding:14px 36px 14px 2px}.tp-item>summary::after{right:8px}}
 
 /* ===== Menu de navigation vertical (à gauche) ===== */
 .vnav{
@@ -160,10 +169,14 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
   flex-direction:column;
   gap:4px;
 }
+/* rail vertical qui relie les pastilles */
 .vnav ul::before{
   content:"";
   position:absolute;
   left:4px;
+  /* le rail part bien au-delà du 1er et du dernier point,
+     il est rogné par le bord du viewport → trait continu
+     du haut de l'écran jusqu'en bas */
   top:-100vh;
   bottom:-100vh;
   width:2px;
@@ -221,6 +234,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
   transform:scale(1.45);
   box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent);
 }
+
+/* Écrans intermédiaires : les libellés deviennent des infobulles (à droite) */
 @media (max-width:1240px){
   .vnav .vnav-label{
     position:absolute;
@@ -244,6 +259,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
     transform:translateY(-50%) translateX(0);
   }
 }
+
+/* Défilement fluide (désactivé si l'utilisateur préfère moins d'animation) */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -251,12 +268,13 @@ html{scroll-behavior:smooth}
 }
 @media print{.vnav{display:none}}
 
+
 /* ===== Sélecteur de langue (haut droite) ===== */
 .lang-switch{
   position:fixed;
   top:calc(env(safe-area-inset-top,0px) + 14px);
   right:clamp(10px,1.6vw,22px);
-  z-index:210;
+  z-index:210;                    /* au-dessus du vnav (200) */
   display:flex;
   align-items:center;
   gap:2px;
@@ -322,7 +340,7 @@ html{scroll-behavior:smooth}
 <header class="hero" id="accueil">
   <h1>Kelly KASSIN</h1>
   <p class="role">Élève-ingénieur en Électronique & Systèmes Embarqués, Polytech Nice Sophia</p>
-  <p class="lead">Je programme des microcontrôleurs et des SoC en C : interruptions, acquisition par ADC, pilotes de bus (I2C, SPI), communication sans fil (BLE), sécurité matérielle (TPM, Root of Trust), optimisation de la mémoire et mesure des performances. Je m’intéresse également à l’IA embarquée (régression, réseaux de neurones, PyTorch). Je cherche un stage de fin d’études de 6 mois à partir de février 2027, en logiciel embarqué.</p>
+  <p class="lead">Je programme des microcontrôleurs et des SoC en C : interruptions, acquisition par ADC, pilotes de bus, communication sans fil (BLE), sécurité matérielle (TPM, Root of Trust), optimisation de la mémoire et mesure des performances. Je m’intéresse également à l’IA embarquée (régression, réseaux de neurones, PyTorch). Je cherche un stage de fin d’études de 6 mois à partir de février 2027, en logiciel embarqué.</p>
   <div class="btns"><a class="btn main" href="#projets">Voir mes projets</a><a class="btn" href="CV_Kelly_KASSIN.pdf">Télécharger mon CV</a><a class="btn" href="#contact">Me contacter</a></div>
 
 <ul class="chips">
@@ -373,114 +391,11 @@ html{scroll-behavior:smooth}
 
 <section id="projets">
   <h2>Projets &amp; expériences</h2>
-  <p class="sub">Mes projets sont regroupés selon quatre domaines de compétence. Le badge de chaque projet indique son contexte (stage, projet académique, personnel ou TP). Cliquez sur un TP pour afficher son contenu.</p>
-
-  <div class="pillars">
-    <a class="pillar-card p-fw" href="#pilier-firmware"><h3>Firmware &amp; RTOS</h3><p>C, C++, STM32, ESP32, FreeRTOS, I2C, BLE, interruptions</p></a>
-    <a class="pillar-card p-sec" href="#pilier-securite"><h3>Embedded Security</h3><p>TPM, Root of Trust, cryptographie, SWD</p></a>
-    <a class="pillar-card p-ai" href="#pilier-ia"><h3>Edge AI &amp; Robotics</h3><p>PyTorch, CNN, YOLO, ROS2, traitement du signal</p></a>
-    <a class="pillar-card p-hw" href="#pilier-hardware"><h3>Hardware &amp; Architecture</h3><p>FPGA, VHDL, microprocesseurs, Linux embarqué, PCB</p></a>
-  </div>
-
-  <!-- ================= PILIER 1 : FIRMWARE & RTOS ================= -->
-  <div class="cat-block cat-fw" id="pilier-firmware">
-    <h3 class="cat">Firmware &amp; RTOS</h3>
-    <p class="cat-desc">Pilotes de périphériques, tâches temps réel, interruptions et communication sans fil, en C et C++ sur STM32, ESP32 et SoC FPGA.</p>
-    <div class="tp-list">
-
-        <details class="tp-item static">
-          <summary>
-            <span class="badge perso">Personnel</span>
-            <span class="tp-title">Système de sécurité par code d’accès : ESP32 et Raspberry Pi en BLE</span>
-            <span class="tp-sub">C · ESP-IDF · FreeRTOS · Phase 1 terminée</span>
-          </summary>
-          <div class="tp-body">
-            <p class="meta">C, ESP-IDF 6.1, FreeRTOS · Projet personnel, phase 1 terminée – <a href="https://github.com/kassingit">GitHub</a></p>
-        <p><strong>Mission :</strong> concevoir un contrôle d’accès par code pour la barrière d’un immeuble : le code saisi sur un keypad 4×4 s’affiche en temps réel sur un LCD, puis est transmis en Bluetooth Low Energy à un Raspberry Pi chargé de le vérifier dans une base de données.</p>
-        <ul><li>Pilote I2C et LCD HD44780 écrits sans bibliothèque d’écran : API <code>i2c_master</code> d’ESP-IDF, balayage du bus, mode 4 bits via un PCF8574, bascule du signal Enable et séquence d’initialisation gérées à la main.</li><li>Balayage du keypad matriciel dans une tâche FreeRTOS dédiée, avec anti-rebond.</li><li>Serveur GATT BLE (NimBLE) avec service et caractéristique personnalisés.</li></ul>
-        <p><strong>Résultats :</strong> la première phase, côté ESP32, est réalisée : le code saisi au keypad s’affiche sur le LCD et peut être lu et écrit depuis un smartphone (nRF Connect). Prochaine étape : mutex sur l’accès au LCD, client BLE et base de données des codes sur le Raspberry Pi. <a href="PROJET_3/rapport_projet_securite_esp32_rpi.pdf">Rapport d’avancement (PDF)</a></p>
-        <div class="gallery">
-        <figure>
-          <a href="Images/entree_du_code_2A3B.jpg" target="_blank" rel="noopener"><img src="Images/entree_du_code_2A3B.jpg" alt="Entrée du code d'accès 2A3B" loading="lazy"></a>
-          <figcaption>Entrée du code d'accès 2A3B (nRF Connect)</figcaption>
-        </figure>
-        <figure>
-          <a href="Images/detection_du_BLE_ESP32.png" target="_blank" rel="noopener"><img src="Images/detection_du_BLE_ESP32.png" alt="Detection de l'ESP32 par l'application mobile nRF" loading="lazy"></a>
-          <figcaption>Detection de l'ESP32 par l'application mobile nRF Connect</figcaption>
-        </figure>
-        <figure>
-          <a href="Images/ble_code_2a3b.png" target="_blank" rel="noopener"><img src="Images/ble_code_2a3b.png" alt="Capture de l’application nRF Connect : Reception du code 2A3B entrré envoyé par l'ESP32" loading="lazy"></a>
-          <figcaption>Capture de l’application nRF Connect : Reception du code 2A3B entrré envoyé par l'ESP32</figcaption>
-        </figure>
-      </div>
-        <span class="tag">C</span><span class="tag">ESP-IDF</span><span class="tag">FreeRTOS</span><span class="tag">I2C</span><span class="tag">BLE / NimBLE</span><span class="tag">ESP32 WROVER</span><span class="tag">Raspberry Pi</span>
-          </div>
-        </details>
-
-        <details class="tp-item static">
-          <summary>
-            <span class="badge perso">Personnel</span>
-            <span class="tp-title">Firmware &amp; application de surveillance vidéo sans fil sur ESP32</span>
-            <span class="tp-sub">C++ · PlatformIO · GTK4</span>
-          </summary>
-          <div class="tp-body">
-            <p class="meta">C++, PlatformIO, GTK4 · Projet personnel – <a href="#">GitHub</a></p>
-        <p><strong>Mission :</strong> développer un firmware sur un microcontrôleur FREENOVE ESP32 WROVER pour piloter l’acquisition vidéo, la configuration bas niveau des périphériques (GPIO, PSRAM) et la transmission des flux vidéo via un serveur HTTP embarqué en WiFi, vers une application de surveillance développée en parallèle en C++, avec traitement multithread et intégration d’un modèle de détection d’objets (YOLO/ONNX).</p>
-        <p><strong>Résultats :</strong> le microcontrôleur envoie les vidéos à l’application, qui les affiche en réalisant la détection d’objets et le dénombrement de personnes dans l’environnement filmé.</p>
-        <span class="tag">C++</span><span class="tag">ESP32 WROVER</span><span class="tag">PlatformIO</span><span class="tag">GTK4</span><span class="tag">WiFi / HTTP</span><span class="tag">ONNX Runtime</span><span class="tag">FFmpeg</span><span class="tag">YOLO</span>
-        <div class="gallery">
-        <figure>
-          <a href="Images/Esp32_monitor_detectionPersonne.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_detectionPersonne.png" alt="Detection avec l'application" loading="lazy"></a>
-          <figcaption>Detection avec l'application</figcaption>
-        </figure>
-        <figure>
-          <a href="Images/Esp32_monitor_fenetre_Apropos.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_fenetre_Apropos.png" alt="Fenêtre 'A Propos' de l'application" loading="lazy"></a>
-          <figcaption>Fenêtre 'A Propos' de l'application</figcaption>
-        </figure>
-        <figure>
-          <a href="Images/Esp32_monitor_no_data.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_no_data.png" alt="Fenêtre 'NO DATA': quand l'application ne reçoit pas de flux de vidéos" loading="lazy"></a>
-          <figcaption>Fenêtre 'NO DATA': quand l'application ne reçoit pas de flux de vidéos</figcaption>
-        </figure>
-        </div>
-          </div>
-        </details>
-
+  <p class="sub">Cinq contextes distincts : projet en cours, expérience professionnelle, projets académiques, projets personnels et travaux pratiques. Cliquez sur un projet ou une expérience pour afficher son contenu.</p>
+  <div class="cat-block cat-encours">
+    <h3 class="cat">Projet en cours</h3>
+    <div class="tp-list" style="--subcat-color:var(--c-encours)">
         <details class="tp-item">
-          <summary>
-            <span class="badge tp">TP</span>
-            <span class="tp-title">Passage piéton sur SoC FPGA</span>
-            <span class="tp-sub">ARM Cortex-A9 bicœur · DE10-Standard</span>
-          </summary>
-          <div class="tp-body">
-            <p><strong>Mission :</strong> application temps réel en C baremetal qui gère un feu tricolore et un témoin piéton, en deux modes : jour et nuit.</p>
-            <ul><li>Machine à états (variable énumérée, sorties de Mealy) pilotée par interruptions : timer0, boutons PIO, configuration du CPU et du GIC.</li><li>Lecture d’un ADC (voie 0, registre mappé en mémoire) pour basculer entre jour et nuit, avec une hystérésis sur deux seuils pour éviter les changements d’état instables.</li></ul>
-            <span class="tag">C</span><span class="tag">ADC</span><span class="tag">GIC</span><span class="tag">Interruptions</span><span class="tag">Monitor Program</span>
-          </div>
-        </details>
-
-        <details class="tp-item">
-          <summary>
-            <span class="badge tp">TP</span>
-            <span class="tp-title">Signalisateur de chantier sur Nios II</span>
-            <span class="tp-sub">Quartus · Platform Designer</span>
-          </summary>
-          <div class="tp-body">
-            <p><strong>Mission :</strong> rampe de LED à vitesse réglable (100 à 900 ms), affichée sur 7 segments, avec drivers HAL et accès directs aux registres.</p>
-            <ul><li>Tâche périodique avec <code>alt_alarm_start()</code>, routine d’interruption des boutons avec <code>alt_ic_isr_register()</code>.</li><li>Empreinte réduite : programme limité à 20 Ko, BSP allégé, taille des sections mesurée avec <code>nios2-elf-size</code>.</li></ul>
-            <span class="tag">Nios II</span><span class="tag">HAL</span><span class="tag">Empreinte mémoire</span><span class="tag">C</span>
-          </div>
-        </details>
-
-    </div>
-  </div>
-
-  <!-- ================= PILIER 2 : EMBEDDED SECURITY ================= -->
-  <div class="cat-block cat-sec" id="pilier-securite">
-    <h3 class="cat">Embedded Security</h3>
-    <p class="cat-desc">Racine de confiance matérielle, gestion de clés et communication chiffrée sur microcontrôleur ARM.</p>
-    <div class="tp-list">
-
-        <details class="tp-item static">
           <summary>
             <span class="badge encours">En cours</span>
             <span class="tp-title">Communication chiffrée Infra-Rouge (IR)</span>
@@ -488,10 +403,10 @@ html{scroll-behavior:smooth}
           </summary>
           <div class="tp-body">
             <p class="meta">STM32 Nucleo, C · Projet de 5<sup>e</sup> année — Polytech Nice Sophia · En cours</p>
-        <p><strong>Mission :</strong> concevoir <em>from scratch</em> un composant assurant une communication chiffrée en infrarouge selon le protocole NEC, avec un microcontrôleur STM32 Nucleo maître. L’architecture intègre un module TPM (<code>ST33TPHF2XI2C</code>) faisant office de coffre-fort matériel pour la gestion des clés, ainsi que des interfaces I2C, SPI, un port de debug SWD et un port UART.</p>
-        <ul><li><strong>Communication infrarouge NEC :</strong> implémentation complète de la modulation et démodulation NEC (porteuse 38 kHz, encodage des bits par durée d’impulsion), en vue d’une transmission série chiffrée entre deux nœuds embarqués.</li><li><strong>Racine de confiance matérielle :</strong> intégration d’un TPM ST33TPHF2XI2C via I2C, gestion des clés et des opérations cryptographiques dans un coffre-fort matériel — notions de <em>Root of Trust</em> et de stockage sécurisé de secrets.</li><li><strong>Conception bas niveau :</strong> configuration des périphériques du STM32 (I2C, SPI, UART, SWD), mise au point du port de debug SWD pour la programmation et l’inspection en cours d’exécution.</li><li><strong>Chaîne complète :</strong> chiffrement des données applicatives, transmission IR, réception et vérification d’intégrité côté récepteur — mise en évidence des contraintes temps réel d’une liaison sans fil sécurisée.</li></ul>
+        <p><strong>Mission :</strong> concevoir <em>from scratch</em> un composant assurant une communication chiffrée en infrarouge selon le protocole NEC, avec un microcontrôleur STM32 Nucleo maître. L’architecture intègre un secure element (<code>ATECC608C</code>) faisant office de coffre-fort matériel pour la gestion des clés, ainsi qu'un interface I2C, un port de debug SWD et un port UART.</p>
+        <ul><li><strong>Communication infrarouge NEC :</strong> implémentation complète de la modulation et démodulation NEC (porteuse 38 kHz, encodage des bits par durée d’impulsion), en vue d’une transmission série chiffrée entre deux nœuds embarqués.</li><li><strong>Racine de confiance matérielle :</strong> intégration d’un Secure Element ATECC608C via I2C, gestion des clés et des opérations cryptographiques dans un coffre-fort matériel — notions de <em>Root of Trust</em> et de stockage sécurisé de secrets.</li><li><strong>Conception bas niveau :</strong> configuration des périphériques du STM32 (I2C, UART, SWD), mise au point du port de debug SWD pour la programmation et l’inspection en cours d’exécution.</li><li><strong>Chaîne complète :</strong> chiffrement des données applicatives, transmission IR, réception et vérification d’intégrité côté récepteur — mise en évidence des contraintes temps réel d’une liaison sans fil sécurisée.</li></ul>
         <p><strong>Objectif :</strong> maîtriser la chaîne complète d’une communication embarquée sécurisée — depuis la racine de confiance matérielle jusqu’au protocole applicatif — en lien direct avec les enjeux du Secure Boot et de la cryptographie appliquée sur microcontrôleurs ARM.</p>
-        <span class="tag">C</span><span class="tag">STM32 Nucleo</span><span class="tag">TPM (ST33TPHF2XI2C)</span><span class="tag">Root of Trust</span><span class="tag">I2C</span><span class="tag">SPI</span><span class="tag">UART</span><span class="tag">SWD</span><span class="tag">IR / NEC</span><span class="tag">Cryptographie embarquée</span>
+        <span class="tag">C</span><span class="tag">STM32 Nucleo</span><span class="tag">Secure Element ATECC608C</span><span class="tag">Root of Trust</span><span class="tag">I2C</span><span class="tag">UART</span><span class="tag">SWD</span><span class="tag">IR / NEC</span><span class="tag">Cryptographie embarquée</span>
         
         <div class="gallery">
         <figure>
@@ -499,7 +414,7 @@ html{scroll-behavior:smooth}
           <figcaption>Architecture Hardware du composant</figcaption>
         </figure>
         <figure>
-          <a href="Images/Schematic1.png" target="_blank" rel="noopener"><img src="Images/Schematic1.png" alt="Début de schématique" loading="lazy"></a>
+          <a href="Images/Schematic1.png" target="_blank" rel="noopener"><img src="Images/Schematic1.png" alt="Détection de couleur affichée sur l’écran du robot" loading="lazy"></a>
           <figcaption>Début de Schematique</figcaption>
         </figure>
         <figure>
@@ -511,31 +426,72 @@ html{scroll-behavior:smooth}
           <figcaption>Representation 3D</figcaption>
         </figure>
         <figure>
-          <a href="Images/Jlcpcb.png" target="_blank" rel="noopener"><img src="Images/Jlcpcb.png" alt="Commande du composant sur JLCPCB" loading="lazy"></a>
+          <a href="Images/Jlcpcb.png" target="_blank" rel="noopener"><img src="Images/Jlcpcb.png" alt="Jlcpcb.png" loading="lazy"></a>
           <figcaption>Composant sur Jlcpcb</figcaption>
         </figure>
         <figure>
-          <a href="Images/carte_imprimée.jpeg" target="_blank" rel="noopener"><img src="Images/carte_imprimée.jpeg" alt="Carte imprimée" loading="lazy"></a>
+          <a href="Images/carte_imprimée.jpeg" target="_blank" rel="noopener"><img src="Images/carte_imprimée.jpeg" alt="carte_imprimée.jpeg" loading="lazy"></a>
           <figcaption>Carte imprimée</figcaption>
         </figure>
         <figure>
-          <a href="Images/test_carte.jpeg" target="_blank" rel="noopener"><img src="Images/test_carte.jpeg" alt="Test de la carte" loading="lazy"></a>
+          <a href="Images/test_carte.jpeg" target="_blank" rel="noopener"><img src="Images/test_carte.jpeg" alt="test_carte.jpeg" loading="lazy"></a>
           <figcaption>Test de la carte: uart, SWD, USER_LED, etc</figcaption>
         </figure>
         </div>
       </div>
         </details>
+    </div>
 
+  </div>
+  <div class="cat-block cat-stage">
+    <h3 class="cat">Expérience professionnelle</h3>
+    <div class="tp-list" style="--subcat-color:var(--c-stage)">
+        <details class="tp-item" id="stage-chine">
+          <summary>
+            <span class="badge stage">Stage</span>
+            <span class="tp-title">Stagiaire en logiciel embarqué</span>
+            <span class="tp-sub">Xidian University, Xi’an · Avril – Août 2026</span>
+          </summary>
+          <div class="tp-body">
+            <p class="meta">Xidian University, Xi’an, Chine · Avril – Août 2026</p>
+        <p><strong>Mission :</strong> concevoir et mettre en œuvre un système de reconnaissance de culture et de cueillette de précision dans des contextes agricoles, basé sur un robot de cueillette mobile.</p>
+        <ul><li>Navigation autonome du robot, perception et détection d’objets avec ROS2, OpenCV et YOLO, en Python.</li><li>Simulation sous Gazebo, puis déploiement sur le robot réel évoluant dans un milieu avec obstacles.</li><li>Réalisation de la chaîne complète : navigation autonome, reconnaissance des fruits et légumes mûrs et cueillette.</li></ul>
+        <p><strong>Résultats :</strong> simulation fonctionnelle de la navigation, puis navigation autonome du robot réel dans un environnement avec obstacles, et chaîne complète de reconnaissance et de cueillette opérationnelle.</p>
+        <div class="gallery">
+        <figure>
+          <a href="Images/Photo_robot_hiwonder.jpeg" target="_blank" rel="noopener"><img src="Images/Photo_robot_hiwonder.jpeg" alt="Robot mobile Hiwonder" loading="lazy"></a>
+          <figcaption>Robot mobile</figcaption>
+        </figure>
+        <figure>
+          <a href="Images/Dectection_de_couleur_par_hiwonder.jpg" target="_blank" rel="noopener"><img src="Images/Dectection_de_couleur_par_hiwonder.jpg" alt="Détection de couleur affichée sur l’écran du robot" loading="lazy"></a>
+          <figcaption>Détection de couleur</figcaption>
+        </figure>
+        <figure>
+          <a href="Images/strawberry_detection.jpg.png" target="_blank" rel="noopener"><img src="Images/strawberry_detection.jpg.png" alt="Détection des fraises par la voiture autonome" loading="lazy"></a>
+          <figcaption>Détection des fraises par la voiture autonome</figcaption>
+        </figure>
+        <figure>
+          <a href="Images/yolo_detection_de_poivron.png" target="_blank" rel="noopener"><img src="Images/yolo_detection_de_poivron.png" alt="Detection des différents types de poivron" loading="lazy"></a>
+          <figcaption>Test de Dectection des différents types de poivrons</figcaption>
+        </figure>
+        <figure>
+          <a href="Images/navigation_sur_gazebo_&_Rviz.png" target="_blank" rel="noopener"><img src="Images/navigation_sur_gazebo_&_Rviz.png" alt="Simulation de navigation autonome sur Gazebo et Rviz" loading="lazy"></a>
+          <figcaption>Simulation de navigation autonome sur Gazebo et Rviz</figcaption>
+        </figure>
+      </div>
+        <span class="tag">Python</span><span class="tag">ROS2</span><span class="tag">OpenCV</span><span class="tag">YOLO</span><span class="tag">Gazebo</span><span class="tag">Systèmes temps réel</span>
+          </div>
+        </details>
     </div>
   </div>
 
-  <!-- ================= PILIER 3 : EDGE AI & ROBOTICS ================= -->
-  <div class="cat-block cat-ai" id="pilier-ia">
-    <h3 class="cat">Edge AI &amp; Robotics</h3>
-    <p class="cat-desc">Modèles d’IA quantifiés pour microcontrôleur, vision par ordinateur, navigation robotique et traitement du signal.</p>
-    <div class="tp-list">
-
-        <details class="tp-item static">
+  
+  
+  
+  <div class="cat-block cat-acad">
+    <h3 class="cat">Projets académiques</h3>
+    <div class="tp-list" style="--subcat-color:var(--c-acad)">
+              <details class="tp-item">
           <summary>
             <span class="badge acad">Académique</span>
             <span class="tp-title">Hackathon IA embarquée : reconnaissance de gestes sur STM32</span>
@@ -589,69 +545,6 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="tp-item static" id="stage-chine">
-          <summary>
-            <span class="badge stage">Stage</span>
-            <span class="tp-title">Stagiaire en logiciel embarqué</span>
-            <span class="tp-sub">Xidian University, Xi’an · Avril – Août 2026</span>
-          </summary>
-          <div class="tp-body">
-            <p class="meta">Xidian University, Xi’an, Chine · Avril – Août 2026</p>
-        <p><strong>Mission :</strong> concevoir et mettre en œuvre un système de reconnaissance de culture et de cueillette de précision dans des contextes agricoles, basé sur un robot de cueillette mobile.</p>
-        <ul><li>Navigation autonome du robot, perception et détection d’objets avec ROS2, OpenCV et YOLO, en Python.</li><li>Simulation sous Gazebo, puis déploiement sur le robot réel évoluant dans un milieu avec obstacles.</li><li>Réalisation de la chaîne complète : navigation autonome, reconnaissance des fruits et légumes mûrs et cueillette.</li></ul>
-        <p><strong>Résultats :</strong> simulation fonctionnelle de la navigation, puis navigation autonome du robot réel dans un environnement avec obstacles, et chaîne complète de reconnaissance et de cueillette opérationnelle.</p>
-        <div class="gallery">
-        <figure>
-          <a href="Images/Photo_robot_hiwonder.jpeg" target="_blank" rel="noopener"><img src="Images/Photo_robot_hiwonder.jpeg" alt="Robot mobile Hiwonder" loading="lazy"></a>
-          <figcaption>Robot mobile</figcaption>
-        </figure>
-        <figure>
-          <a href="Images/Dectection_de_couleur_par_hiwonder.jpg" target="_blank" rel="noopener"><img src="Images/Dectection_de_couleur_par_hiwonder.jpg" alt="Détection de couleur affichée sur l’écran du robot" loading="lazy"></a>
-          <figcaption>Détection de couleur</figcaption>
-        </figure>
-        <figure>
-          <a href="Images/strawberry_detection.jpg.png" target="_blank" rel="noopener"><img src="Images/strawberry_detection.jpg.png" alt="Détection des fraises par la voiture autonome" loading="lazy"></a>
-          <figcaption>Détection des fraises par la voiture autonome</figcaption>
-        </figure>
-        <figure>
-          <a href="Images/yolo_detection_de_poivron.png" target="_blank" rel="noopener"><img src="Images/yolo_detection_de_poivron.png" alt="Detection des différents types de poivron" loading="lazy"></a>
-          <figcaption>Test de Dectection des différents types de poivrons</figcaption>
-        </figure>
-        <figure>
-          <a href="Images/navigation_sur_gazebo_&_Rviz.png" target="_blank" rel="noopener"><img src="Images/navigation_sur_gazebo_&_Rviz.png" alt="Simulation de navigation autonome sur Gazebo et Rviz" loading="lazy"></a>
-          <figcaption>Simulation de navigation autonome sur Gazebo et Rviz</figcaption>
-        </figure>
-      </div>
-        <span class="tag">Python</span><span class="tag">ROS2</span><span class="tag">OpenCV</span><span class="tag">YOLO</span><span class="tag">Gazebo</span><span class="tag">Systèmes temps réel</span>
-          </div>
-        </details>
-
-        <details class="tp-item">
-          <summary>
-            <span class="badge tp">TP</span>
-            <span class="tp-title">Fondements du ML &amp; régression linéaire</span>
-            <span class="tp-sub">Python · NumPy · scikit-learn</span>
-          </summary>
-          <div class="tp-body">
-            <p><strong>Mission :</strong> comprendre le pipeline complet d’entraînement supervisé — jeu d’entraînement, jeu de test, généralisation — et implémenter de zéro la régression linéaire avec descente de gradient en NumPy.</p>
-            <ul><li><strong>Régression linéaire from scratch :</strong> modèle à un paramètre <code>ŷ = w·x</code> puis modèle complet <code>ŷ = w·x + b</code>, calcul du gradient par rapport à <code>w</code> et <code>b</code>, mise à jour itérative par descente de gradient (η = 0,005).</li><li><strong>Métriques :</strong> implémentation de RMSE (<em>Root Mean Square Error</em>) et MAE (<em>Mean Absolute Error</em>), comparaison des erreurs train / test.</li><li><strong>Démonstration d’overfitting :</strong> ajustement de polynômes de degré croissant sur un jeu réduit, mise en évidence de la divergence entre erreur d’entraînement (↓) et erreur de test (↑) — illustration du compromis biais-variance.</li></ul>
-            <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">Descente de gradient</span><span class="tag">RMSE / MAE</span><span class="tag">Biais-variance</span>
-          </div>
-        </details>
-
-        <details class="tp-item">
-          <summary>
-            <span class="badge tp">TP</span>
-            <span class="tp-title">Neurone artificiel, régression logistique &amp; MLP</span>
-            <span class="tp-sub">PyTorch · MNIST · Breast Cancer</span>
-          </summary>
-          <div class="tp-body">
-            <p><strong>Mission :</strong> partir du neurone unique pour arriver à un réseau multi-couches entraîné par rétropropagation, évaluer rigoureusement les modèles de classification sur données réelles et déséquilibrées, puis basculer vers PyTorch.</p>
-            <ul><li><strong>Neurone artificiel &amp; régression logistique :</strong> implémentation des fonctions d’activation (Sigmoid, Tanh, ReLU), forward pass, perte BCE (<em>Binary Cross-Entropy</em>), gradients <code>dz = ŷ − y</code>, mise à jour des poids. Application au jeu <em>Breast Cancer</em> (30 features, malignant vs benign).</li><li><strong>Évaluation :</strong> calcul manuel de la matrice de confusion (TP, TN, FP, FN), puis <em>Accuracy</em>, <em>Precision</em>, <em>Recall</em> — interprétation critique du compromis rappel / précision sur un problème médical.</li><li><strong>XOR bruité dense (2 000 points) :</strong> mise en évidence qu’un neurone unique échoue (précision ≈ 51 % — une seule droite ne peut séparer 4 quadrants) ; implémentation d’un MLP <code>[2 → 4 → 1]</code> entièrement manuel (forward et backward en NumPy, initialisation Xavier, backpropagation par règle de chaîne) qui atteint ≈ 99 % de précision.</li><li><strong>Passage à PyTorch &amp; MNIST :</strong> MLP profond (<em>flatten</em> → FC 128 → ReLU → Dropout 0,2 → FC 10), entraînement par <code>CrossEntropyLoss</code> et <code>Adam</code>, suivi des courbes de perte et d’exactitude (train / val), évaluation finale sur le jeu de test et matrice de confusion multi-classes (10 chiffres, ~98 % de précision).</li></ul>
-            <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">NumPy</span><span class="tag">Rétropropagation</span><span class="tag">BCE / Cross-Entropy</span><span class="tag">Matrice de confusion</span><span class="tag">Precision / Recall</span><span class="tag">MNIST</span>
-          </div>
-        </details>
-
         <details class="tp-item">
           <summary>
             <span class="badge acad">Académique</span>
@@ -666,17 +559,7 @@ html{scroll-behavior:smooth}
         <span class="tag">MATLAB</span><span class="tag">Chebyshev I / II</span><span class="tag">Elliptique</span><span class="tag">Kaiser</span><span class="tag">Parks-McClellan</span><span class="tag">IIR / FIR</span><span class="tag">FFT / IFFT</span><span class="tag">Traitement du signal</span>
           </div>
         </details>
-
-    </div>
-  </div>
-
-  <!-- ================= PILIER 4 : HARDWARE & ARCHITECTURE ================= -->
-  <div class="cat-block cat-hw" id="pilier-hardware">
-    <h3 class="cat">Hardware &amp; Architecture</h3>
-    <p class="cat-desc">Conception FPGA en VHDL, architectures de processeurs, Linux embarqué et périphériques sur mesure.</p>
-    <div class="tp-list">
-
-        <details class="tp-item static">
+        <details class="tp-item">
           <summary>
             <span class="badge acad">Académique</span>
             <span class="tp-title">Transmission IRDA asynchrone en VHDL</span>
@@ -689,7 +572,143 @@ html{scroll-behavior:smooth}
         <span class="tag">VHDL</span><span class="tag">ASM</span><span class="tag">PPM</span><span class="tag">IRDA</span><span class="tag">ModelSim</span><span class="tag">Quartus</span><span class="tag">MAX10</span><span class="tag">SDC</span>
           </div>
         </details>
+        <details class="tp-item">
+          <summary>
+            <span class="badge acad">Académique</span>
+            <span class="tp-title">Application avec interface homme-machine — Jeu du pendu</span>
+            <span class="tp-sub">C · Libsx</span>
+          </summary>
+          <div class="tp-body">
+            <p class="meta">Langage C, bibliothèque Libsx · Projet académique</p>
+        <p><strong>Mission :</strong> concevoir une application avec une interface graphique permettant de jouer au « jeu du pendu ».</p>
+        <p><strong>Résultats :</strong> un jeu fonctionnel avec une interface utilisateur graphique permettant de jouer en entrant les lettres depuis le clavier, de changer de dictionnaire de mots (français ou anglais) et de régler le niveau de difficulté.</p>
+        <span class="tag">C</span><span class="tag">Libsx</span><span class="tag">IHM</span>
+          </div>
+        </details>
+    </div>
+  </div>
 
+  <div class="cat-block cat-perso">
+    <h3 class="cat">Projets personnels</h3>
+    <div class="tp-list" style="--subcat-color:var(--c-perso)">
+        <details class="tp-item">
+          <summary>
+            <span class="badge perso">Personnel</span>
+            <span class="tp-title">Système de sécurité par code d’accès : ESP32 et Raspberry Pi en BLE</span>
+            <span class="tp-sub">C · ESP-IDF · FreeRTOS · Phase 1 terminée</span>
+          </summary>
+          <div class="tp-body">
+            <p class="meta">C, ESP-IDF 6.1, FreeRTOS · Projet personnel, phase 1 terminée – <a href="https://github.com/kassingit">GitHub</a></p>
+        <p><strong>Mission :</strong> concevoir un contrôle d’accès par code pour la barrière d’un immeuble : le code saisi sur un keypad 4×4 s’affiche en temps réel sur un LCD, puis est transmis en Bluetooth Low Energy à un Raspberry Pi chargé de le vérifier dans une base de données.</p>
+        <ul><li>Pilote I2C et LCD HD44780 écrits sans bibliothèque d’écran : API <code>i2c_master</code> d’ESP-IDF, balayage du bus, mode 4 bits via un PCF8574, bascule du signal Enable et séquence d’initialisation gérées à la main.</li><li>Balayage du keypad matriciel dans une tâche FreeRTOS dédiée, avec anti-rebond.</li><li>Serveur GATT BLE (NimBLE) avec service et caractéristique personnalisés.</li></ul>
+        <p><strong>Résultats :</strong> la première phase, côté ESP32, est réalisée : le code saisi au keypad s’affiche sur le LCD et peut être lu et écrit depuis un smartphone (nRF Connect). Prochaine étape : mutex sur l’accès au LCD, client BLE et base de données des codes sur le Raspberry Pi. <a href="PROJET_3/rapport_projet_securite_esp32_rpi.pdf">Rapport d’avancement (PDF)</a></p>
+        <div class="gallery">
+        <figure>
+          <a href="Images/entree_du_code_2A3B.jpg" target="_blank" rel="noopener"><img src="Images/entree_du_code_2A3B.jpg" alt="Entrée du code d'accès 2A3B" loading="lazy">
+          <figcaption>Entrée du code d'accès 2A3B (nRF Connect)</figcaption>
+        </figure>
+        <figure>
+          <a href="Images/detection_du_BLE_ESP32.png" target="_blank" rel="noopener"><img src="Images/detection_du_BLE_ESP32.png" alt="Detection de l'ESP32 par l'application mobile nRF" loading="lazy"></a>
+          <figcaption>Detection de l'ESP32 par l'application mobile nRF Connect</figcaption>
+        </figure>
+        <figure>
+          <a href="Images/ble_code_2a3b.png" target="_blank" rel="noopener"><img src="Images/ble_code_2a3b.png" alt="Capture de l’application nRF Connect : Reception du code 2A3B entrré envoyé par l'ESP32" loading="lazy"></a>
+          <figcaption>Capture de l’application nRF Connect : Reception du code 2A3B entrré envoyé par l'ESP32</figcaption>
+        </figure>
+      </div>
+        <span class="tag">C</span><span class="tag">ESP-IDF</span><span class="tag">FreeRTOS</span><span class="tag">I2C</span><span class="tag">BLE / NimBLE</span><span class="tag">ESP32 WROVER</span><span class="tag">Raspberry Pi</span>
+          </div>
+        </details>
+        <details class="tp-item">
+          <summary>
+            <span class="badge perso">Personnel</span>
+            <span class="tp-title">Firmware &amp; application de surveillance vidéo sans fil sur ESP32</span>
+            <span class="tp-sub">C++ · PlatformIO · GTK4</span>
+          </summary>
+          <div class="tp-body">
+            <p class="meta">C++, PlatformIO, GTK4 · Projet personnel – <a href="#">GitHub</a></p>
+        <p><strong>Mission :</strong> développer un firmware sur un microcontrôleur FREENOVE ESP32 WROVER pour piloter l’acquisition vidéo, la configuration bas niveau des périphériques (GPIO, PSRAM) et la transmission des flux vidéo via un serveur HTTP embarqué en WiFi, vers une application de surveillance développée en parallèle en C++, avec traitement multithread et intégration d’un modèle de détection d’objets (YOLO/ONNX).</p>
+        <p><strong>Résultats :</strong> le microcontrôleur envoie les vidéos à l’application, qui les affiche en réalisant la détection d’objets et le dénombrement de personnes dans l’environnement filmé.</p>
+        <span class="tag">C++</span><span class="tag">ESP32 WROVER</span><span class="tag">PlatformIO</span><span class="tag">GTK4</span><span class="tag">WiFi / HTTP</span><span class="tag">ONNX Runtime</span><span class="tag">FFmpeg</span><span class="tag">YOLO</span>
+          </div>
+        <div class="gallery">
+        <figure>
+          <a href="Images/Esp32_monitor_detectionPersonne.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_detectionPersonne.png" alt="Detection avec l'application" loading="lazy"></a>
+          <figcaption>Detection avec l'application</figcaption>
+        </figure>
+        <figure>
+          <a href="Images/Esp32_monitor_fenetre_Apropos.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_fenetre_Apropos.png" alt="Fenêtre 'A Propos' de l'application" loading="lazy"></a>
+          <figcaption>Fenêtre 'A Propos' de l'application</figcaption>
+        </figure>
+        <figure>
+          <a href="Images/Esp32_monitor_no_data.png" target="_blank" rel="noopener"><img src="Images/Esp32_monitor_no_data.png" alt="Fenêtre 'NO DATA': quand l'application ne reçoit pas de flux de vidéos" loading="lazy"></a>
+          <figcaption>Fenêtre 'NO DATA': quand l'application ne reçoit pas de flux de vidéos</figcaption>
+        </figure>
+        </div>
+        </details>
+    </div>
+  </div>
+
+  <div class="cat-block cat-tp">
+    <h3 class="cat">Travaux pratiques</h3>
+    <p class="sub">Cliquez sur un TP pour afficher son contenu. Les TP sont regroupés par matière.</p>
+
+    <div class="tp-subcat" style="--subcat-color:var(--c-ia)">
+      <h4 class="tp-subcat-title">IA Embarquée</h4>
+      <div class="tp-list">
+        <details class="tp-item">
+          <summary>
+            <span class="badge tp">TP</span>
+            <span class="tp-title">Fondements du ML &; régression linéaire</span>
+            <span class="tp-sub">Python · NumPy · scikit-learn</span>
+          </summary>
+          <div class="tp-body">
+            <p><strong>Mission :</strong> comprendre le pipeline complet d’entraînement supervisé — jeu d’entraînement, jeu de test, généralisation — et implémenter de zéro la régression linéaire avec descente de gradient en NumPy.</p>
+            <ul><li><strong>Régression linéaire from scratch :</strong> modèle à un paramètre <code>ŷ = w·x</code> puis modèle complet <code>ŷ = w·x + b</code>, calcul du gradient par rapport à <code>w</code> et <code>b</code>, mise à jour itérative par descente de gradient (η = 0,005).</li><li><strong>Métriques :</strong> implémentation de RMSE (<em>Root Mean Square Error</em>) et MAE (<em>Mean Absolute Error</em>), comparaison des erreurs train / test.</li><li><strong>Démonstration d’overfitting :</strong> ajustement de polynômes de degré croissant sur un jeu réduit, mise en évidence de la divergence entre erreur d’entraînement (↓) et erreur de test (↑) — illustration du compromis biais-variance.</li></ul>
+            <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">Descente de gradient</span><span class="tag">RMSE / MAE</span><span class="tag">Biais-variance</span>
+          </div>
+        </details>
+        <details class="tp-item">
+          <summary>
+            <span class="badge tp">TP</span>
+            <span class="tp-title">Neurone artificiel, régression logistique &; MLP</span>
+            <span class="tp-sub">PyTorch · MNIST · Breast Cancer</span>
+          </summary>
+          <div class="tp-body">
+            <p><strong>Mission :</strong> partir du neurone unique pour arriver à un réseau multi-couches entraîné par rétropropagation, évaluer rigoureusement les modèles de classification sur données réelles et déséquilibrées, puis basculer vers PyTorch.</p>
+            <ul><li><strong>Neurone artificiel ; régression logistique :</strong> implémentation des fonctions d’activation (Sigmoid, Tanh, ReLU), forward pass, perte BCE (<em>Binary Cross-Entropy</em>), gradients <code>dz = ŷ − y</code>, mise à jour des poids. Application au jeu <em>Breast Cancer</em> (30 features, malignant vs benign).</li><li><strong>Évaluation :</strong> calcul manuel de la matrice de confusion (TP, TN, FP, FN), puis <em>Accuracy</em>, <em>Precision</em>, <em>Recall</em> — interprétation critique du compromis rappel / précision sur un problème médical.</li><li><strong>XOR bruité dense (2 000 points) :</strong> mise en évidence qu’un neurone unique échoue (précision ≈ 51 % — une seule droite ne peut séparer 4 quadrants) ; implémentation d’un MLP <code>[2 → 4 → 1]</code> entièrement manuel (forward et backward en NumPy, initialisation Xavier, backpropagation par règle de chaîne) qui atteint ≈ 99 % de précision.</li><li><strong>Passage à PyTorch &amp; MNIST :</strong> MLP profond (<em>flatten</em> → FC 128 → ReLU → Dropout 0,2 → FC 10), entraînement par <code>CrossEntropyLoss</code> et <code>Adam</code>, suivi des courbes de perte et d’exactitude (train / val), évaluation finale sur le jeu de test et matrice de confusion multi-classes (10 chiffres, ~98 % de précision).</li></ul>
+            <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">NumPy</span><span class="tag">Rétropropagation</span><span class="tag">BCE / Cross-Entropy</span><span class="tag">Matrice de confusion</span><span class="tag">Precision / Recall</span><span class="tag">MNIST</span>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="tp-subcat" style="--subcat-color:var(--c-acad)">
+      <h4 class="tp-subcat-title">Conception SoC FPGA</h4>
+      <div class="tp-list">
+        <details class="tp-item">
+          <summary>
+            <span class="badge tp">TP</span>
+            <span class="tp-title">Passage piéton sur SoC FPGA</span>
+            <span class="tp-sub">ARM Cortex-A9 bicœur · DE10-Standard</span>
+          </summary>
+          <div class="tp-body">
+            <p><strong>Mission :</strong> application temps réel en C baremetal qui gère un feu tricolore et un témoin piéton, en deux modes : jour et nuit.</p>
+            <ul><li>Machine à états (variable énumérée, sorties de Mealy) pilotée par interruptions : timer0, boutons PIO, configuration du CPU et du GIC.</li><li>Lecture d’un ADC (voie 0, registre mappé en mémoire) pour basculer entre jour et nuit, avec une hystérésis sur deux seuils pour éviter les changements d’état instables.</li></ul>
+            <span class="tag">C</span><span class="tag">ADC</span><span class="tag">GIC</span><span class="tag">Interruptions</span><span class="tag">Monitor Program</span>
+          </div>
+        </details>
+        <details class="tp-item">
+          <summary>
+            <span class="badge tp">TP</span>
+            <span class="tp-title">Signalisateur de chantier sur Nios II</span>
+            <span class="tp-sub">Quartus · Platform Designer</span>
+          </summary>
+          <div class="tp-body">
+            <p><strong>Mission :</strong> rampe de LED à vitesse réglable (100 à 900 ms), affichée sur 7 segments, avec drivers HAL et accès directs aux registres.</p>
+            <ul><li>Tâche périodique avec <code>alt_alarm_start()</code>, routine d’interruption des boutons avec <code>alt_ic_isr_register()</code>.</li><li>Empreinte réduite : programme limité à 20 Ko, BSP allégé, taille des sections mesurée avec <code>nios2-elf-size</code>.</li></ul>
+            <span class="tag">Nios II</span><span class="tag">HAL</span><span class="tag">Empreinte mémoire</span><span class="tag">C</span>
+          </div>
+        </details>
         <details class="tp-item">
           <summary>
             <span class="badge tp">TP</span>
@@ -702,7 +721,11 @@ html{scroll-behavior:smooth}
             <span class="tag">VHDL</span><span class="tag">Avalon</span><span class="tag">SignalTap</span>
           </div>
         </details>
-
+      </div>
+    </div>
+    <div class="tp-subcat" style="--subcat-color:var(--c-stage)">
+      <h4 class="tp-subcat-title">Architectures des processeurs</h4>
+      <div class="tp-list">
         <details class="tp-item">
           <summary>
             <span class="badge tp">TP</span>
@@ -715,7 +738,6 @@ html{scroll-behavior:smooth}
             <span class="tag">Caches L1/L2</span><span class="tag">DDR / BRAM</span><span class="tag">AXI4</span><span class="tag">Vitis</span><span class="tag">Zedboard</span>
           </div>
         </details>
-
         <details class="tp-item">
           <summary>
             <span class="badge tp">TP</span>
@@ -728,33 +750,43 @@ html{scroll-behavior:smooth}
             <span class="tag">Linux embarqué</span><span class="tag">C</span><span class="tag">Cross-compilation</span><span class="tag">Vivado/Vitis</span><span class="tag">minicom</span>
           </div>
         </details>
-
+      </div>
     </div>
+
   </div>
 </section>
 
 <section id="competences">
   <h2>Compétences</h2>
   <div class="skills">
-    <div class="skill-card p-fw">
-      <h3>Firmware &amp; RTOS</h3>
+    <div class="skill-card">
+      <h3>Langages</h3>
       <ul class="skill-pills">
+        <li>Python</li>
         <li>C</li>
         <li>C++</li>
+        <li>VHDL</li>
+        <li>MATLAB</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Microcontrôleurs</h3>
+      <ul class="skill-pills">
         <li>STM32</li>
-        <li>ESP32 (ESP-IDF, PlatformIO)</li>
-        <li>FreeRTOS (tâches, ordonnancement)</li>
-        <li>RTOS (en cours, fin janvier 2027)</li>
-        <li>Interruptions, registres mappés</li>
+        <li>ESP32</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Protocoles &amp; communication</h3>
+      <ul class="skill-pills">
         <li>I2C (pilote protocole)</li>
-        <li>SPI</li>
         <li>UART</li>
         <li>BLE (GATT, NimBLE)</li>
         <li>WiFi / HTTP</li>
       </ul>
     </div>
-    <div class="skill-card p-sec">
-      <h3>Embedded Security</h3>
+    <div class="skill-card">
+      <h3>Sécurité embarquée</h3>
       <ul class="skill-pills">
         <li>TPM (ST33TPHF2XI2C)</li>
         <li>Root of Trust</li>
@@ -762,48 +794,67 @@ html{scroll-behavior:smooth}
         <li>SWD / debug bas niveau</li>
       </ul>
     </div>
-    <div class="skill-card p-ai">
-      <h3>Edge AI &amp; Robotics</h3>
+    <div class="skill-card">
+      <h3>FPGA & SoC</h3>
       <ul class="skill-pills">
-        <li>Python</li>
-        <li>PyTorch</li>
-        <li>CNN 1D / MLP</li>
-        <li>Quantification int16</li>
-        <li>Régression linéaire / logistique</li>
-        <li>Métriques (précision, rappel)</li>
-        <li>OpenCV</li>
-        <li>YOLO / ONNX</li>
-        <li>ROS 2</li>
-        <li>Filtres IIR / FIR</li>
-        <li>FFT / analyse spectrale</li>
-      </ul>
-    </div>
-    <div class="skill-card p-hw">
-      <h3>Hardware &amp; Architecture</h3>
-      <ul class="skill-pills">
-        <li>VHDL</li>
         <li>Zedboard (Zynq-7000)</li>
         <li>Altera DE2</li>
         <li>DE10-Lite</li>
         <li>MAX10</li>
-        <li>ARM Cortex-A9 (caches, AXI)</li>
-        <li>Linux embarqué</li>
-        <li>KiCad (schéma, PCB)</li>
       </ul>
     </div>
     <div class="skill-card">
-      <h3>Outils &amp; plateformes</h3>
+      <h3>Temps réel & navigation</h3>
       <ul class="skill-pills">
-        <li>Git / GitHub</li>
+        <li>ROS</li>
+        <li>FreeRTOS (tâches, ordonnancement)</li>
+        <li>RTOS (en cours, fin janvier 2027)</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Nano-ordinateurs</h3>
+      <ul class="skill-pills">
+        <li>Raspberry Pi</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Vision & IA embarquée</h3>
+      <ul class="skill-pills">
+        <li>OpenCV</li>
+        <li>YOLO / ONNX</li>
+        <li>Régression linéaire / logistique</li>
+        <li>MLP (PyTorch, NumPy)</li>
+        <li>Métriques (précision, rappel)</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Traitement du signal</h3>
+      <ul class="skill-pills">
+        <li>Filtres IIR / FIR</li>
+        <li>Chebyshev, Elliptique</li>
+        <li>Kaiser, Parks-McClellan</li>
+        <li>FFT / analyse spectrale</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Systèmes</h3>
+      <ul class="skill-pills">
+        <li>Linux embarqué</li>
+        <li>Linux</li>
+        <li>Windows</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Outils & logiciels</h3>
+      <ul class="skill-pills">
         <li>Vivado / Vitis</li>
         <li>Quartus / ModelSim</li>
         <li>Keil Vision</li>
         <li>STM32CubeMX</li>
-        <li>MATLAB</li>
+        <li>ESP-IDF</li>
+        <li>PlatformIO</li>
+        <li>PyTorch</li>
         <li>scikit-learn</li>
-        <li>Raspberry Pi</li>
-        <li>Linux</li>
-        <li>Windows</li>
       </ul>
     </div>
   </div>
@@ -859,8 +910,9 @@ html{scroll-behavior:smooth}
 <script data-goatcounter="https://kassin.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script>
-  /* Les projets phares restent toujours ouverts */
-  document.querySelectorAll('details.tp-item.static').forEach(function(d){
+  document.querySelectorAll(
+    '.cat-stage details.tp-item, .cat-acad details.tp-item, .cat-perso details.tp-item, .cat-encours details.tp-item'
+  ).forEach(function(d){
     d.open = true;
     d.addEventListener('toggle', function(){ d.open = true; });
   });
@@ -898,6 +950,7 @@ html{scroll-behavior:smooth}
       if(top <= probe) found = it;
     });
 
+    // En bas de page, on force la dernière rubrique
     if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8){
       found = items[items.length - 1];
     }
